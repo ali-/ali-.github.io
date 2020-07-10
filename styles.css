@@ -128,11 +128,6 @@ img.full {
 	margin: 0 auto 40px auto;
 	width: 75%;
 }
-img.right {
-	float: right;
-	max-width: 64px;
-	vertical-align: middle;
-}
 .navigation {
 	background: linear-gradient(270deg, #345, #2F3640) no-repeat;
 	border: 1px solid #456;
