@@ -8,6 +8,7 @@
 /* STYLES */
 a {
 	color: #487EB0;
+	text-decoration: none;
 }
 a:hover {
 	color: #BCD;
@@ -33,35 +34,10 @@ body {
 	font-family: "Source", serif;
 	font-size: 10px;
 	margin: 0;
-	padding-bottom: 50px;
-}
-.body {
-	display: block;
-	margin: 0 0 0 160px;
-	padding: 0 40px 50px 40px;
-	width: calc(100% - 80px);
-}
-.bookshelf {
-	color:  #ABC;
-	font-size: 150%;
-	font-weight: bold;
-	margin: 0;
-	padding: 0;
-	text-align: center;
-	width: 100%;
-}
-.bookshelf img {
-	display: block;
-	margin: 10px auto;
-	max-height: 256px;
-	max-width: 90%;
-}
-.bookshelf .book {
-	display: inline-block;
-	max-width: 33%;
+	padding: 0 0 50px 0;
 }
 .container {
-	display: flex;
+	display: block;
 	margin: 0 auto 0 auto;
 	max-width: 800px;
 	width: 100%;
@@ -90,8 +66,8 @@ h2 {
 	padding: 20px 0;
 }
 h3 {
-	color: #678;
-	display: inline-block;
+	color: #789;
+	display: block;
 	font-size: 190%;
 	margin: 10px 0;
 	text-transform: uppercase;
@@ -106,23 +82,6 @@ hr.title {
 	margin: 0 0 40px 0;
 	width: 100%;
 }
-hr.quote {
-	border: 2px solid #CCC;
-	border-width: 0 0 2px 2px;
-	height: 7px;
-	margin: 0 30px;
-	position: relative;
-	width: 200px;
-}
-hr.quote::after {
-	border-right: 2px solid #CCC;
-	content: "";
-	display: block;
-	position: absolute;
-	right: 0;
-	top: 9px;
-	height: 7px;
-}
 img.full {
 	display: block;
 	margin: 0 auto 40px auto;
@@ -133,9 +92,9 @@ img.full {
 	border: 1px solid #456;
 	border-width: 0 1px 1px 0;
 	box-shadow: #252C35 1px 1px 1px;
+	display: block;
 	font-family: "Source", sans-serif;
-	padding: 15px 20px;
-	position: fixed;
+	padding: 10px 20px;
 	text-align: right;
 	text-transform: lowercase;
 	width: 120px;
@@ -150,39 +109,6 @@ img.full {
 }
 .navigation a:hover {
 	color: #DCDDE1;
-}
-ol.outline {
-	border: 2px solid #456;
-	color: #789;
-	display: inline-block;
-	font-size: 180%;
-	list-style-type: decimal;
-	margin: 0 30px 30px 30px;
-	padding: 10px 20px 10px 40px;
-}
-ol.outline a {
-	text-decoration: none;
-}
-ol.outline b {
-	display: block;
-	padding: 5px;
-}
-ol li {
-	margin: 5px;
-}
-ol.outline li:first-child {
-	font-weight: bold;
-	list-style: none;
-}
-ol.references {
-	font-size: 150%;
-	margin: 10px;
-}
-ol.references li {
-	margin-bottom: 15px;
-}
-ol.references li, ol.references a {
-	color: #89A;
 }
 p {
 	font-size: 200%;
@@ -201,6 +127,61 @@ sup {
 sup a {
 	text-decoration: none;
 }
+.table {
+	display: table-row;
+}
+.table .right {
+	display: table-cell;
+}
+.table .left {
+	display: table-cell;
+	vertical-align: top;
+}
+.content {
+	display: block;
+	padding: 0 40px;
+}
 ul {
 	font-size: 200%;
+}
+ul.projects {
+	display: block;
+	list-style: none;
+	margin: 0 0 20px 0;
+	padding: 0;
+}
+ul.projects li {
+	margin: 0 15px 10px 15px;
+}
+ul.projects li div.link, ul.projects li div.info {
+	display: block;
+	line-height: 30px;
+}
+
+
+/* MOBILE */
+@media only screen and (max-width: 800px) {
+	h1 {
+		float: left;
+		margin: 0;
+	}
+	.table {
+		display: block;
+	}
+	.table .left, .table .right {
+		display: block;
+		padding: 0;
+		width: 100%;
+	}
+	.navigation {
+		border-width: 0 0 1px 0;
+		display: block;
+		padding: 0 40px;
+		line-height: 60px;
+	}
+	.navigation a {
+		display: inline-block;
+		line-height: 60px;
+		margin: 0 0 0 20px;
+	}
 }
