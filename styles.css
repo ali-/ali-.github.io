@@ -178,6 +178,7 @@ ul.projects li div.link, ul.projects li div.info {
 		display: block;
 		padding: 0 40px;
 		line-height: 60px;
+		width: calc(100% - 80px);
 	}
 	.navigation a {
 		display: inline-block;
