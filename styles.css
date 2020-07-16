@@ -44,7 +44,7 @@ body {
 }
 .downloads {
 	display: block;
-	margin: 10px auto 30px auto;
+	margin: 30px auto;
 	padding: 0 30px;
 	text-align: center;
 }
@@ -160,7 +160,7 @@ ul.projects li div.link, ul.projects li div.info {
 
 
 /* MOBILE */
-@media only screen and (max-width: 1024px) {
+@media only screen and (max-width: 800px) {
 	h1 {
 		float: left;
 		margin: 0;
