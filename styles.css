@@ -160,10 +160,16 @@ ul.projects li div.link, ul.projects li div.info {
 
 
 /* MOBILE */
-@media only screen and (max-width: 800px) {
+@media only screen and (max-width: 1024px) {
 	h1 {
 		float: left;
 		margin: 0;
+	}
+	.container {
+		max-width: 100%;
+	}
+	.content {
+		padding: 0 20px;
 	}
 	.table {
 		display: block;
@@ -176,9 +182,9 @@ ul.projects li div.link, ul.projects li div.info {
 	.navigation {
 		border-width: 0 0 1px 0;
 		display: block;
-		padding: 0 40px;
+		padding: 0 20px;
 		line-height: 60px;
-		width: calc(100% - 80px);
+		width: calc(100% - 40px);
 	}
 	.navigation a {
 		display: inline-block;
