@@ -165,6 +165,9 @@ ul.projects li div.link, ul.projects li div.info {
 		float: left;
 		margin: 0;
 	}
+	img.full {
+		width: 100%;
+	}
 	.container {
 		max-width: 100%;
 	}
