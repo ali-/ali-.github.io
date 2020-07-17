@@ -1,0 +1,56 @@
+<html>
+<head>
+	<title>Static Website Generator - ali.af</title>
+	<link href="https://ali.af/styles.css" rel="stylesheet" type="text/css"/>
+	<meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body lang="en">
+	<div class="container">
+		<div class="table">
+			<div class="left">
+				<div class="navigation">
+					<h1>ali.af</h1>
+					<a href="https://ali.af">Projects</a>
+				</div>
+			</div>
+			<div class="right">
+				<div class="content">
+<h2>Static Website Generator</h2>
+<hr class="title"/>
+<h3>About</h3>
+<p>This tool was written to help organize my website. It's a command line application for macOS written in swift.</p>
+<h3>Instructions</h3>
+<p>Webpages can be located in the root directory or any subdirectories, this structure will be maintained after compilation. Pages are split into two sections, separated by an <code>&lt;x-data/&gt;</code> tag. The first section is information about the page organized in JSON. The second is the content of the webpage which will be wrapped with the desired layout file.</p>
+<pre>
+{
+	"title": "Static Website Generator",
+	"layout": "default"
+}
+&lt;x-data/&gt;
+&lt;h1&gt;&#123;&#123; page.title &#125;&#125;&lt;/h1&gt;
+&lt;p&gt;Hello world!&lt;/p&gt;
+</pre>
+<p>Layout files have the following structure with a few variables available.</p>
+<pre>
+&lt;html&gt;
+&lt;head&gt;
+	&lt;title&gt;&#123;&#123; site.name &#125;&#125;&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+	&#123;&#123; page.content &#125;&#125;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+<p>Overall the tool has made managing my website far simpler. The code is available below for anyone interested in taking a look.</p>
+<h3>Downloads</h3>
+<div class="downloads">
+	<a class="download" href="https://gitlab.com/ali.af/static" target="_blank">Download (GitLab)</a>
+</div>
+<p><em class="attribution">This software is provided for free (as-in freedom) without any warranty. There are no copyrights or restrictions on use.</em></p>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

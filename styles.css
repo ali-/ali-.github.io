@@ -117,6 +117,24 @@ p {
 	margin: 10px 0 30px 0;
 	padding: 0;
 }
+p code {
+	background: #111;
+	border-radius: 4px;
+	color: #CCC;
+	font-size: 75%;
+	padding: 5px 7px;
+}
+pre {
+	background: #111;
+	border-radius: 5px;
+	color: #CCC;
+	display: block;
+	font-size: 150%;
+	line-height: 1.5em;
+	margin: 0 0 30px 0;
+	overflow-x: scroll;
+	padding: 20px;
+}
 sup {
 	color: #487EB0;
 	font-size: 75%;
@@ -169,6 +187,10 @@ ul.projects li div.link, ul.projects li div.info {
 	img.full {
 		margin: 0 -20px 30px -20px;
 		width: calc(100% + 40px);
+	}
+	pre {
+		border-radius: 0;
+		margin: 0 -20px 30px -20px;
 	}
 	.container {
 		max-width: 100%;
