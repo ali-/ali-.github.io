@@ -38,10 +38,24 @@ body {
 	padding: 0 0 50px 0;
 }
 .container {
-	display: block;
 	margin: 0 auto 0 auto;
-	max-width: 800px;
+	padding: 0;
+	max-width: 900px;
 	width: 100%;
+}
+.table {
+	display: table-row;
+}
+.table .right {
+	display: table-cell;
+}
+.table .left {
+	display: table-cell;
+	vertical-align: top;
+}
+.content {
+	display: block;
+	padding: 0 40px;
 }
 .downloads {
 	display: block;
@@ -88,6 +102,38 @@ img.full {
 	margin: 0 auto 40px auto;
 	width: 75%;
 }
+.map {
+	position: relative;
+}
+.map a.node {
+	background: #2AD;
+	border-radius: 4px;
+	box-shadow: #000 0 0 1px;
+	overflow: hidden;
+	position: absolute;
+	height: 4px;
+	width: 4px;
+	z-index: 10;
+}
+.map a.node:hover {
+	overflow: visible;
+	z-index: 100;
+}
+.map a.node span {
+	background: #2AD;
+	border-radius: 2px;
+	color: #FFF;
+	display: inline-block;
+	font-weight: bold;
+	margin-left: 10px;
+	padding: 2px 5px;
+	opacity: 0;
+	transition: 0.25s ease-in;
+	white-space: nowrap;
+}
+.map a.node:hover span {
+	opacity: 1;
+}
 .navigation {
 	background: linear-gradient(270deg, #345, #2F3640) no-repeat;
 	border: 1px solid #456;
@@ -117,18 +163,23 @@ p {
 	margin: 10px 0 30px 0;
 	padding: 0;
 }
+p a {
+	text-decoration: underline;
+}
 p code {
 	background: #111;
 	border-radius: 4px;
 	color: #CCC;
+	font-family: "Moncao", monospace;
 	font-size: 75%;
 	padding: 5px 7px;
 }
-pre {
+codeblock {
 	background: #111;
 	border-radius: 5px;
 	color: #CCC;
 	display: block;
+	font-family: "Moncao", monospace;
 	font-size: 150%;
 	line-height: 1.5em;
 	margin: 0 0 30px 0;
@@ -145,20 +196,6 @@ sup {
 }
 sup a {
 	text-decoration: none;
-}
-.table {
-	display: table-row;
-}
-.table .right {
-	display: table-cell;
-}
-.table .left {
-	display: table-cell;
-	vertical-align: top;
-}
-.content {
-	display: block;
-	padding: 0 40px;
 }
 ul {
 	font-size: 200%;
@@ -179,7 +216,7 @@ ul.projects li div.link, ul.projects li div.info {
 
 
 /* MOBILE */
-@media only screen and (max-width: 800px) {
+@media only screen and (max-width: 900px) {
 	h1 {
 		float: left;
 		margin: 0;
@@ -188,8 +225,10 @@ ul.projects li div.link, ul.projects li div.info {
 		margin: 0 -20px 30px -20px;
 		width: calc(100% + 40px);
 	}
-	pre {
+	codeblock {
 		border-radius: 0;
+		font-size: 125%;
+		line-height: 1.7em;
 		margin: 0 -20px 30px -20px;
 	}
 	.container {
