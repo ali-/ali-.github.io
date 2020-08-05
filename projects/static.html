@@ -15,23 +15,24 @@
 					<h1>ali.af</h1>
 					<a href="https://ali.af">Home</a>
 					<a href="https://ali.af/projects/">Projects</a>
+					<a href="https://github.com/ali-" target="_blank">GitHub</a>
 				</div>
 			</div>
 			<div class="right">
 				<div class="content">
-<h2>Static Website Generator</h2>
+<h2>Static website generator</h2>
 <hr class="title"/>
 <h3>About</h3>
 <p>This program was written to help manage my website. It's a command line tool written in Swift. I'm not a fan of markdown so rather than use something off the shelf like jekyll I thought it would be more fun to write my own tool.</p>
 <h3>Usage</h3>
 <p>Webpages can be located in the root directory or any subdirectories, this structure will be maintained after compilation. Pages are split into two sections, separated by an <code>&lt;x-data/&gt;</code> tag. The first section is information about the page organized in JSON. The second is the content of the webpage which will be wrapped with the desired layout file.</p>
-<codeblock>&#123;<br/>&emsp;&emsp;&emsp;&emsp;"title": "Static Website Generator",<br/>&emsp;&emsp;&emsp;&emsp;"description": "Basic static website generation",<br/>&emsp;&emsp;&emsp;&emsp;"category": "projects",<br/>&emsp;&emsp;&emsp;&emsp;"date": "0000-00-00 00:00",<br/>&emsp;&emsp;&emsp;&emsp;"layout": "default"<br/>&#125;<br/>&lt;x-data/&gt;<br/>&lt;h1&gt;&#123;&#123; page.title &#125;&#125;&lt;/h1&gt;<br/>&lt;p&gt;Hello world! &lt;a href="&#123;&#123; site.url &#125;&#125;/#"&gt;This&lt;/a&gt; is a hyperlink.&lt;/p&gt;<br/></codeblock>
+<codeblock>&#123;<br/>&emsp;&emsp;&emsp;&emsp;"title": "Static website generator",<br/>&emsp;&emsp;&emsp;&emsp;"description": "Basic static website generation",<br/>&emsp;&emsp;&emsp;&emsp;"category": "projects",<br/>&emsp;&emsp;&emsp;&emsp;"date": "0000-00-00 00:00",<br/>&emsp;&emsp;&emsp;&emsp;"layout": "default"<br/>&#125;<br/>&lt;x-data/&gt;<br/>&lt;h1&gt;&#123;&#123; page.title &#125;&#125;&lt;/h1&gt;<br/>&lt;p&gt;Hello world! &lt;a href="&#123;&#123; site.url &#125;&#125;/#"&gt;This&lt;/a&gt; is a hyperlink.&lt;/p&gt;<br/></codeblock>
 <p>Layout files have the following structure with a few variables available.</p>
 <codeblock>&lt;html&gt;<br/>&lt;head&gt;<br/>&emsp;&emsp;&emsp;&emsp;&lt;title&gt;&#123;&#123; site.name &#125;&#125;&lt;/title&gt;<br/>&lt;/head&gt;<br/>&lt;body&gt;<br/>&emsp;&emsp;&emsp;&emsp;&#123;&#123; page.content &#125;&#125;<br/>&lt;/body&gt;<br/>&lt;/html&gt;<br/></codeblock>
 <p>Overall the tool has made managing my website far simpler. The code is available below for anyone interested in taking a look.</p>
-<h3>Downloads</h3>
+<h3>Source Code</h3>
 <div class="downloads">
-	<a class="download" href="https://gitlab.com/ali.af/static" target="_blank">Download (GitLab)</a>
+	<a class="download" href="https://github.com/ali-/static" target="_blank">Source (GitHub)</a>
 </div>
 <p><em class="attribution">This software is provided for free (as-in freedom) without any warranty. There are no copyrights or restrictions on use.</em></p>
 				</div>
