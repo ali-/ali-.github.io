@@ -74,6 +74,9 @@ h1 {
 	font-size: 200%;
 	margin: 10px 0;
 }
+h1 a, h1 a:hover {
+	color: #FFF;
+}
 h2 {
 	color: linear-gradient(#FFF, #CCC);
 	display: block;
@@ -148,16 +151,15 @@ img.full {
 	text-transform: lowercase;
 	width: 120px;
 }
-.navigation a {
+.navigation a.link {
 	display: block;
-	color: #487EB0;
 	font-size: 180%;
 	line-height: 40px;
 	text-decoration: none;
 	transition: color 0.25s;
 }
-.navigation a:hover {
-	color: #DCDDE1;
+.navigation a.link:hover {
+	color: #FFF;
 }
 p {
 	font-size: 200%;
@@ -219,6 +221,7 @@ ul.projects li div.link, ul.projects li div.info {
 @media only screen and (max-width: 900px) {
 	h1 {
 		float: left;
+		line-height: 62px;
 		margin: 0;
 	}
 	img.full {
@@ -252,7 +255,7 @@ ul.projects li div.link, ul.projects li div.info {
 		line-height: 60px;
 		width: calc(100% - 40px);
 	}
-	.navigation a {
+	.navigation a.link {
 		display: inline-block;
 		line-height: 60px;
 		margin: 0 0 0 20px;
