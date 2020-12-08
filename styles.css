@@ -95,7 +95,6 @@ h3 {
 hr.title {
 	background: linear-gradient(45deg, #40739E, #689ED0);
 	border: 0;
-	border-radius: 2px;
 	box-shadow: #000 0 0 3px;
 	display: block;
 	height: 5px;
