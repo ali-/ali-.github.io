@@ -209,7 +209,7 @@ ul.projects {
 	padding: 0;
 }
 ul.projects li {
-	margin: 0 15px 10px 15px;
+	margin: 0 15px 15px 15px;
 }
 ul.projects li div.link, ul.projects li div.info {
 	display: block;
