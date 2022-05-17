@@ -8,7 +8,7 @@ let ticking = false;
 
 function doSomething(scrollPos) {
 	const element = document.querySelector("#navbg");
-	if (scrollPos < 75) {
+	if (scrollPos < 1) {
 		element.classList.remove("fade-in");
 		element.classList.add("fade-out");
 	}

@@ -36,7 +36,7 @@ b.large {
 	margin: 20px 0;
 }
 body {
-	background: #EFF1F6;
+	background: #192A56;
 	color: #333;
 	font-family: "SSP", Sans-serif;
 	font-size: 18px;
@@ -64,7 +64,7 @@ ul.container li {
 	margin: 0;
 }
 ul.container li#contact {
-
+	background: #EFF1F6;
 }
 ul.container li#providers {
 	background: #FFF;
@@ -114,6 +114,7 @@ ul.container li#providers .title {
 	margin: 0 0 20px;
 }
 ul.container li#services {
+	background: #EFF1F6;
 	border: 2px solid #FFF;
 	border-width: 2px 0 2px;
 }
@@ -170,6 +171,10 @@ ul.container li#hero .action-call {
 	padding: 20px 0 0;
 }
 ul.container li#hero .contact-button {
+	display: inline-block;
+	margin: 0;
+}
+ul.container li#hero .contact-button a {
 	background: #FBC531;
 	border-radius: 5px;
 	color: #345;
@@ -179,12 +184,12 @@ ul.container li#hero .contact-button {
 	transition: ease-in 0.25s;
 	text-decoration: none;
 }
-ul.container li#hero .contact-button:hover {
+ul.container li#hero .contact-button a:hover {
 	background: #E1B12C;
 	color: #111;
 	transition: ease-in 0.25s;
 }
-ul.container li#hero .contact-button span {
+ul.container li#hero .contact-button a span {
 	background: #E1B12C;
 	border-radius: 3px;
 	color: #123;
@@ -242,9 +247,9 @@ ul.container li.navigation {
 	width: 100%;
 }
 ul.container li.navigation #navbg {
-	background: linear-gradient(45deg, #384D86, #192A56);
-	height: 75px;
-	margin: 0;
+	background: #192A56;
+	height: 175px;
+	margin: -100px 0 0;
 	position: fixed;
 	width: 100%;
 	z-index: -100;
@@ -361,6 +366,22 @@ ul.flex li.w25 {
 	}
 	ul.flex .w100, ul.flex .w75, ul.flex .w66, ul.flex .w50, ul.flex .w33, ul.flex .w25 {
 		max-width: 100%;
+	}
+	h1 {
+		font-size: 22px;
+	}
+	h1 span {
+		display: none;
+	}
+	ul.container li#hero .contact-button {
+		display: block;
+		margin: 0 0 25px;
+	}
+	ul.container li.navigation #navbg {
+		background: #192A56;
+	}
+	.hidden-break {
+		display: block;
 	}
 	.large span {
 		display: block;
