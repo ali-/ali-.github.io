@@ -32,8 +32,13 @@ b {
 	font-weight: 500;
 }
 b.large {
-	font-size: 36px;
-	margin: 20px 0;
+	border-bottom: 2px solid #DDD;
+	color: #555;
+	display: inline-block;
+	font-size: 28px;
+	margin: 0 auto 30px;
+	padding: 0 40px 20px;
+	width: auto;
 }
 body {
 	background: #192A56;
@@ -78,6 +83,7 @@ ul.container li#hero {
 	color: #FFF;
 }
 ul.container li#hero ol.about {
+	color: #CDE;
 	list-style: disc;
 	margin: 0 0 30px 0;
 }
@@ -120,11 +126,6 @@ ul.container li#hero .contact-button a span {
 	color: #123;
 	margin: 2px;
 	padding: 2px;
-}
-ul.container li#hero .large {
-	font-size: 36px;
-	line-height: 36px;
-	margin: 10px 0;
 }
 ul.container li#hero .location {
 	color: #ABC;
@@ -171,6 +172,12 @@ ul.container li#hero .medium {
 	font-size: 18px;
 	line-height: 30px;
 	margin: 0 0 20px;
+}
+ul.container li#hero .title {
+	display: block;
+	font-size: 36px;
+	line-height: 36px;
+	margin: 10px 0;
 }
 ul.container li#providers {
 	background: #FFF;
