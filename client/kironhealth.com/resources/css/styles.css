@@ -64,10 +64,128 @@ ul.container li {
 	margin: 0;
 }
 ul.container li#contact {
-	background: #EFF1F6;
+	background: #FFF;
+	margin: 0;
+	overflow: hidden;
+	padding: 75px 0 0;
+}
+ul.container li#contact iframe {
+	margin: 0;
+	padding: 0;
+}
+ul.container li#hero {
+	background: linear-gradient(#192A56, #495E97);
+	color: #FFF;
+}
+ul.container li#hero ol.about {
+	list-style: disc;
+	margin: 0 0 30px 0;
+}
+ul.container li#hero ol.about li {
+	line-height: 30px;
+}
+ul.container li#hero .action-call {
+	border-top: 2px solid #495E97;
+	color: #ABC;
+	font-size: 22px;
+	font-weight: 500;
+	margin: 0 20px 30px 0;
+	padding: 20px 0 0;
+}
+ul.container li#hero .contact-button {
+	display: inline-block;
+	margin: 0;
+}
+ul.container li#hero .contact-button a {
+	background: #FBC531;
+	border: 2px solid #FD6;
+	border-radius: 5px;
+	box-shadow: #000 0 1px 0;
+	color: #345;
+	font-size: 18px;
+	font-weight: 500;
+	margin: 0 5px 0 0;
+	padding: 5px 7px 5px 2px;
+	transition: ease-in 0.25s;
+	text-decoration: none;
+}
+ul.container li#hero .contact-button a:hover {
+	background: #E1B12C;
+	color: #111;
+	transition: ease-in 0.25s;
+}
+ul.container li#hero .contact-button a span {
+	background: #E1B12C;
+	border-radius: 3px;
+	color: #123;
+	margin: 2px;
+	padding: 2px;
+}
+ul.container li#hero .large {
+	font-size: 36px;
+	line-height: 36px;
+	margin: 10px 0;
+}
+ul.container li#hero .location {
+	color: #ABC;
+	margin: 10px 10px 30px;
+}
+ul.container li#hero .location .address {
+	line-height: 28px;
+	text-shadow: #000 0 1px 0;
+}
+ul.container li#hero .location .address b {
+	color: #DDD;
+	display: block;
+}
+ul.container li#hero .location .photo {
+	margin: 0 0 20px 0;
+	position: relative;
+	z-index: 150;
+}
+ul.container li#hero .location .photo .border {
+	background-position: center;
+	background-size: 100%;
+	border: 2px solid #FFF;
+	border-radius: 6px;
+	height: calc(100% - 4px);
+	opacity: 0.4;
+	position: absolute;
+	width: calc(100% - 4px);
+	z-index: 100;
+}
+ul.container li#hero .location .photo .border:hover {
+	background: #FFF url('../img/location_sf.png') no-repeat;
+	background-position: center;
+	background-size: 140%;
+	opacity: 1.0;
+	transition: ease-in 0.25s;
+}
+ul.container li#hero .location .photo img {
+	border-radius: 5px;
+	box-shadow: #123 0 0 10px;
+	width: 100%;
+}
+ul.container li#hero .medium {
+	color: #ABC;
+	font-size: 18px;
+	line-height: 30px;
+	margin: 0 0 20px;
 }
 ul.container li#providers {
 	background: #FFF;
+}
+ul.container li#providers .border {
+	background: linear-gradient(#FBC531, #E1B12C);
+	border-radius: 7px;
+	margin: 10px;
+	padding: 2px;
+}
+ul.container li#providers .border-fade {
+	background: linear-gradient(#FBC531, #E1B12C, #FFF, #FFF);
+	border-radius: 7px;
+	margin: 10px;
+	padding: 2px 2px 0;
 }
 ul.container li#providers .name {
 	font-size: 24px;
@@ -84,28 +202,16 @@ ul.container li#providers ol li {
 	line-height: 32px;
 	margin: 0 0 5px;
 }
-ul.container li#providers .border {
-	background: linear-gradient(#FBC531, #E1B12C);
-	border-radius: 7px;
-	margin: 10px;
-	padding: 2px;
-}
-ul.container li#providers .border-fade {
-	background: linear-gradient(#FBC531, #E1B12C, #FFF, #FFF);
-	border-radius: 7px;
-	margin: 10px;
-	padding: 2px 2px 0;
-}
 ul.container li#providers .profile {
-	background: linear-gradient(#EFF1F6, #FFF);
-	border: 1px solid #FFF;
+	background: linear-gradient(#EFF1F6, #FFF, #FFF);
+	border: 2px solid #FFF;
 	border-radius: 5px;
 	padding: 20px;
 }
 ul.container li#providers .profile img.photo {
 	background: #FFF;
 	border-radius: 5px;
-	box-shadow: #DDD 0 0 10px;
+	box-shadow: #CCC 0 0 10px;
 	height: 240px;
 	margin: 0 0 20px;
 	width: 240px;
@@ -146,98 +252,23 @@ ul.container li#services .tile .icon {
 	margin: 0 auto 20px;
 	width: 72px;
 }
-ul.container li#services .tile span {
-	color: #777;
+ul.container li#services .tile .text {
+	height: 96px;
 	line-height: 24px;
+}
+ul.container li#services .tile .text b {
+
+}
+ul.container li#services .tile .text span {
+	color: #777;
+	font-size: 15px;
 	text-align: left;
 }
-ul.container li#hero {
-	background: linear-gradient(#192A56, #495E97);
-	color: #ABC;
-}
-ul.container li#hero ol.about {
-	list-style: disc;
-	margin: 0 0 30px 0;
-}
-ul.container li#hero ol.about li {
-	line-height: 30px;
-}
-ul.container li#hero .action-call {
-	border-top: 2px solid #495E97;
-	color: #89A;
-	font-size: 22px;
-	font-weight: 500;
-	margin: 0 20px 20px 0;
-	padding: 20px 0 0;
-}
-ul.container li#hero .contact-button {
-	display: inline-block;
-	margin: 0;
-}
-ul.container li#hero .contact-button a {
-	background: #FBC531;
-	border-radius: 5px;
-	color: #345;
-	font-size: 18px;
-	margin: 0 5px 0 0;
-	padding: 5px 7px 5px 2px;
-	transition: ease-in 0.25s;
-	text-decoration: none;
-}
-ul.container li#hero .contact-button a:hover {
-	background: #E1B12C;
-	color: #111;
-	transition: ease-in 0.25s;
-}
-ul.container li#hero .contact-button a span {
-	background: #E1B12C;
-	border-radius: 3px;
-	color: #123;
-	margin: 2px;
-	padding: 2px;
-}
-ul.container li#hero .large {
-	font-size: 36px;
-	line-height: 36px;
-	margin: 10px 0;
-}
-ul.container li#hero .location {
-	margin: 10px 10px 30px;
-}
-ul.container li#hero .location .address {
-	line-height: 28px;
-}
-ul.container li#hero .location .address b {
-	color: #DDD;
-	display: block;
-}
-ul.container li#hero .location .photo {
-	margin: 0 0 20px 0;
-}
-ul.container li#hero .location .photo img {
-	border-radius: 5px;
-	box-shadow: #123 0 0 10px;
-	width: 100%;
-}
-ul.container li#hero .medium {
-	font-size: 18px;
-	line-height: 30px;
-	margin: 0 0 20px;
-}
 ul.container li.card {
-	height: calc(100% - 100px);
-	padding-top: 100px;
+	padding: 100px 0;
 }
 ul.container li.centered {
 	text-align: center;
-}
-ul.container li.footer {
-	background: #2C3E50;
-	color: #EEE;
-	padding: 50px 0;
-}
-ul.container li.footer a {
-	color: #EEE;
 }
 ul.container li.navigation {
 	height: 75px;
@@ -245,6 +276,7 @@ ul.container li.navigation {
 	overflow: hidden;
 	position: fixed;
 	width: 100%;
+	z-index: 1000;
 }
 ul.container li.navigation #navbg {
 	background: #192A56;
@@ -274,14 +306,14 @@ ul.container li.navigation .content {
 	z-index: 100;
 }
 ul.container li.navigation a {
-	color: #FFF;
+	color: #FBC531;
 	font-weight: 500;
 	margin: 0 20px 0 0;
 	text-decoration: none;
 	text-shadow: #000 0 0 3px;
 }
 ul.container li.navigation a:hover {
-	color: #E1B12C;
+	color: #FFF;
 	transition: ease-in 0.15s;
 }
 ul.container li.navigation a.button {
@@ -290,11 +322,8 @@ ul.container li.navigation a.button {
 ul.container li.navigation a.right {
 	float: right;
 }
-.height {
-	height: 100%;
-}
 .middle {
-	margin-top: 33%;
+	margin: 120px 0;
 }
 .subtitle {
 	color: #666;
@@ -322,6 +351,9 @@ ul.container li.navigation a.right {
 }
 .gold {
 	color: #E1B12C;
+}
+.padding {
+	padding: 0 20px;
 }
 ul.flex {
 	display: flex;
@@ -352,7 +384,6 @@ ul.flex li.w25 {
 	flex: 25%;
 }
 
-
 /*
 	Responsive Stuff
 */
@@ -375,10 +406,40 @@ ul.flex li.w25 {
 	}
 	ul.container li#hero .contact-button {
 		display: block;
-		margin: 0 0 25px;
+		margin: 0 auto 25px;
 	}
 	ul.container li.navigation #navbg {
 		background: #192A56;
+	}
+	ul.container li#services .tile {
+		display: flex;
+		padding: 0;
+	}
+	ul.container li#services .tile .icon {
+		flex: 64px;
+		font-size: 24px;
+		height: 64px;
+		line-height: 64px;
+		margin: 30px 20px;
+		max-height: 64px;
+		min-width: 64px;
+		max-width: 64px;
+		padding: 0;
+		width: 64px;
+	}
+	ul.container li#services .tile .text {
+		flex: auto;
+		margin: 20px 10px 0;
+		text-align: left;
+	}
+	ul.container li#services .tile .text b {
+		font-size: 16px;
+		line-height: 16px;
+		margin: 0 0 5px;
+	}
+	ul.container li#services .tile .text span {
+		font-size: 15px;
+		line-height: 20px;
 	}
 	.hidden-break {
 		display: block;
