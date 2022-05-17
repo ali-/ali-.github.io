@@ -1,0 +1,352 @@
+/*
+	EXTERNAL ASSETS
+*/
+@font-face {
+	font-family: SSP;
+	src: url(../css/ssp_regular.ttf);
+}
+@font-face {
+	font-family: SSP;
+	src: url(../css/ssp_bold.ttf);
+	font-weight: bold;
+}
+@font-face {
+	font-family: SSP;
+	src: url(../css/ssp_semi.ttf);
+	font-weight: 500;
+}
+@font-face {
+	font-family: Noto;
+	src: url(../css/noto_regular.ttf);
+}
+
+
+/*
+	SHARED
+	Golden Accents:		#E1B12C
+						#FBC531
+	Blue Tones:			#273C75
+						#192A56
+*/
+b {
+	font-weight: 500;
+}
+b.large {
+	font-size: 36px;
+	margin: 20px 0;
+}
+body {
+	background: #EFF1F6;
+	color: #333;
+	font-family: "SSP", Sans-serif;
+	font-size: 18px;
+	height: 100%;
+	margin: 0;
+	width: 100%;
+}
+h1 {
+	display: inline-block;
+	margin: 0;
+	padding: 0;
+}
+.icon {
+	font-family: "Noto";
+}
+#top {
+
+}
+ul.container {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+ul.container li {
+	margin: 0;
+	padding: 0;
+}
+ul.container li#contact {
+
+}
+ul.container li#providers {
+	background: #FFF;
+}
+ul.container li#providers .name {
+	font-size: 24px;
+	font-weight: 500;
+	margin: 5px 0;
+}
+ul.container li#providers ol {
+	list-style: disc;
+	margin: 0 40px;
+	padding: 0;
+	text-align: left;
+}
+ul.container li#providers ol li {
+	line-height: 32px;
+	margin: 0 0 5px;
+}
+ul.container li#providers .border {
+	background: linear-gradient(#FBC531, #E1B12C);
+	border-radius: 7px;
+	margin: 10px;
+	padding: 2px;
+}
+ul.container li#providers .border-fade {
+	background: linear-gradient(#FBC531, #E1B12C, #FFF, #FFF);
+	border-radius: 7px;
+	margin: 10px;
+	padding: 2px 2px 0;
+}
+ul.container li#providers .profile {
+	background: linear-gradient(#EFF1F6, #FFF);
+	border: 1px solid #FFF;
+	border-radius: 5px;
+	padding: 20px;
+}
+ul.container li#providers .profile img.photo {
+	background: #FFF;
+	border-radius: 5px;
+	box-shadow: #DDD 0 0 10px;
+	height: 240px;
+	margin: 0 0 20px;
+	width: 240px;
+}
+ul.container li#providers .title {
+	margin: 0 0 20px;
+}
+ul.container li#services {
+	border: 2px solid #FFF;
+	border-width: 2px 0 2px;
+}
+ul.container li#services .tile {
+	background: #FFF;
+	border-radius: 5px;
+	box-shadow: #DDD 0 0 3px;
+	display: block;
+	font-size: 17px;
+	margin: 20px;
+	padding: 40px 25px 50px;
+	transition: ease-in 0.125s;
+}
+ul.container li#services .tile b {
+	color: #273C75;
+	display: block;
+	margin: 20px 0 10px;
+}
+ul.container li#services .tile .icon {
+	background: #E1B12C;
+	border: 0;
+	border-radius: 36px;
+	box-shadow: #E1B12C 0 0 15px;
+	color: #555;
+	font-family: "Noto";
+	font-size: 32px;
+	height: 72px;
+	line-height: 72px;
+	margin: 0 auto 20px;
+	width: 72px;
+}
+ul.container li#services .tile span {
+	color: #777;
+	line-height: 24px;
+	text-align: left;
+}
+ul.container li#hero {
+	background: linear-gradient(#192A56, #495E97);
+	color: #ABC;
+}
+ul.container li#hero ol.about {
+	list-style: disc;
+	margin: 0 0 30px 0;
+}
+ul.container li#hero ol.about li {
+	line-height: 30px;
+}
+ul.container li#hero .action-call {
+	border-top: 2px solid #495E97;
+	color: #89A;
+	font-size: 22px;
+	font-weight: 500;
+	margin: 0 20px 20px 0;
+	padding: 20px 0 0;
+}
+ul.container li#hero .contact-button {
+	background: #FBC531;
+	border-radius: 5px;
+	color: #345;
+	font-size: 18px;
+	margin: 0 5px 0 0;
+	padding: 5px 7px 5px 2px;
+	transition: ease-in 0.25s;
+	text-decoration: none;
+}
+ul.container li#hero .contact-button:hover {
+	background: #E1B12C;
+	color: #111;
+	transition: ease-in 0.25s;
+}
+ul.container li#hero .contact-button span {
+	background: #E1B12C;
+	border-radius: 3px;
+	color: #123;
+	margin: 2px;
+	padding: 2px;
+}
+ul.container li#hero .large {
+	font-size: 36px;
+	line-height: 36px;
+	margin: 10px 0;
+}
+ul.container li#hero .location {
+	margin: 10px 10px 30px;
+}
+ul.container li#hero .location .address {
+	line-height: 28px;
+}
+ul.container li#hero .location .address b {
+	color: #DDD;
+	display: block;
+}
+ul.container li#hero .location .photo {
+	margin: 0 0 20px 0;
+}
+ul.container li#hero .location .photo img {
+	border-radius: 5px;
+	box-shadow: #123 0 0 10px;
+	width: 100%;
+}
+ul.container li#hero .medium {
+	font-size: 18px;
+	line-height: 30px;
+	margin: 0 0 20px;
+}
+ul.container li.card {
+	height: calc(100% - 100px);
+	padding-top: 100px;
+}
+ul.container li.centered {
+	text-align: center;
+}
+ul.container li.footer {
+	background: #2C3E50;
+	color: #EEE;
+	padding: 50px 0;
+}
+ul.container li.footer a {
+	color: #EEE;
+}
+ul.container li.navigation {
+	height: 75px;
+	line-height: 75px;
+	overflow: hidden;
+	position: fixed;
+	width: 100%;
+}
+ul.container li.navigation #navbg {
+	background: linear-gradient(45deg, #384D86, #192A56);
+	height: 75px;
+	margin: 0;
+	position: fixed;
+	width: 100%;
+	z-index: -100;
+}
+ul.container li.navigation .fade-in {
+	box-shadow: #123 0 0 20px;
+	opacity: 1.0;
+	transition: ease-in 0.25s;
+}
+ul.container li.navigation .fade-out {
+	opacity: 0;
+	transition: ease-in 0.15s;
+}
+ul.container li.navigation .width {
+	position: relative;
+	z-index: 100;
+}
+ul.container li.navigation .content {
+	left: 0;
+	position: relative;
+	top: 0;
+	z-index: 100;
+}
+ul.container li.navigation a {
+	color: #FFF;
+	font-weight: 500;
+	margin: 0 20px 0 0;
+	text-decoration: none;
+	text-shadow: #000 0 0 3px;
+}
+ul.container li.navigation a:hover {
+	color: #E1B12C;
+	transition: ease-in 0.15s;
+}
+ul.container li.navigation a.button {
+	margin: 0 0 0 20px;
+}
+ul.container li.navigation a.right {
+	float: right;
+}
+ul.container li.padding {
+	padding: 150px 0;
+}
+.height {
+	height: 100%;
+}
+.middle {
+	margin-top: 33%;
+}
+.subtitle {
+	color: #666;
+	font-size: 18px;
+	line-height: 32px;
+	margin: 0 40px 30px;
+}
+.width {
+	margin: 0 auto;
+	max-width: 1000px;
+}
+
+
+/*
+	MISC. STYLING
+*/
+.block {
+	display: block;
+}
+.bg-grey {
+	background: #CCC;
+}
+.bg-white {
+	background: #FFF;
+}
+.gold {
+	color: #E1B12C;
+}
+ul.flex {
+	display: flex;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+ul.flex li {
+	margin: 0;
+	padding: 0;
+}
+ul.flex li.w100 {
+	flex: 100%;
+}
+ul.flex li.w75 {
+	flex: 75%;
+}
+ul.flex li.w66 {
+	flex: 66%;
+}
+ul.flex li.w50 {
+	flex: 50%;
+}
+ul.flex li.w33 {
+	flex: 33%;
+}
+ul.flex li.w25 {
+	flex: 25%;
+}
