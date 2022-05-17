@@ -415,6 +415,12 @@ ul.flex li.w25 {
 		display: block;
 		margin: 0 auto 25px;
 	}
+	ul.container li#hero .title {
+		font-size: 32px;
+	}
+	ul.container li#hero .title span {
+		display: block;
+	}
 	ul.container li.navigation #navbg {
 		background: #192A56;
 	}
@@ -449,9 +455,6 @@ ul.flex li.w25 {
 		line-height: 20px;
 	}
 	.hidden-break {
-		display: block;
-	}
-	.large span {
 		display: block;
 	}
 	.middle {
