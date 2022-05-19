@@ -132,12 +132,14 @@ ul.container li#hero .location {
 	margin: 10px 10px 30px;
 }
 ul.container li#hero .location .address {
+	font-size: 17px;
 	line-height: 28px;
 	text-shadow: #000 0 1px 0;
 }
 ul.container li#hero .location .address b {
 	color: #DDD;
 	display: block;
+	font-size: 18px;
 }
 ul.container li#hero .location .photo {
 	margin: 0 0 20px 0;
@@ -457,6 +459,15 @@ ul.flex li.w25 {
 	.hidden-break {
 		display: block;
 	}
+	.location {
+		flex: 50%;
+	}
+	.location .address {
+		font-size: 15px;
+	}
+	.location .address b {
+		font-size: 17px;
+	}
 	.middle {
 		margin: 50px 0;
 	}
@@ -465,5 +476,9 @@ ul.flex li.w25 {
 	}
 	#mobile-drop {
 		display: none;
+	}
+	#mobile-flex {
+		display: flex;
+		margin: 10px;
 	}
 }
