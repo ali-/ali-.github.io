@@ -59,10 +59,8 @@ h1, h1 a {
 	margin: 0;
 }
 h2 {
-	border-bottom: 2px solid var(--detail);
 	font-size: 24px;
 	margin: 0 0 30px;
-	padding: 0 0 20px;
 }
 h3 {
 	color: var(--overlay);
