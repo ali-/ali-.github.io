@@ -5,9 +5,10 @@
 :root {
   --blue: #27C;
   --background: #1C1B1D;
-  --content: #CCC;
-  --detail: #313133;
-  --overlay: #b2bec3;
+  --content: #888;
+  --detail: #141314;
+  --header: #BBB;
+  --overlay: #CCC;
 }
 a {
 	color: var(--blue);
@@ -60,11 +61,12 @@ h1, h1 a {
 	margin: 0;
 }
 h2 {
+	color: var(--header);
 	font-size: 24px;
 	margin: 0 0 30px;
 }
 h3 {
-	color: var(--overlay);
+	color: var(--header);
 	font-size: 18px;
 	letter-spacing: 0.5px;
 	margin: 0 0 20px;
@@ -84,7 +86,8 @@ img.full {
 	position: relative;
 }
 .map img {
-	opacity: 0.5;
+	filter: invert(1);
+	opacity: 0.075;
 	width: 100%;
 }
 .map a.node {
@@ -133,9 +136,9 @@ p {
 	line-height: 34px;
 }
 p code {
-	background: #333;
+	background: var(--detail);
 	border-radius: 4px;
-	color: #CCC;
+	color: var(--content);
 	font-family: "Moncao", monospace;
 	font-size: 15px;
 	padding: 5px 7px;
