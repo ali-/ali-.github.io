@@ -130,6 +130,9 @@ img.full {
 	margin: 0 0 0 20px;
 	text-decoration: none;
 }
+.navigation h1 a {
+	margin: 0;
+}
 p {
 	line-height: 34px;
 }
