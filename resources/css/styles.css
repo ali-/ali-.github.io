@@ -142,14 +142,22 @@ p code {
 	padding: 5px 7px;
 }
 ul {
-	margin-bottom: 20px;
+	list-style: none;
+	margin-bottom: 40px;
 }
 ul.projects {
-	list-style: none;
 	padding: 0 15px 0;
 }
 ul li {
 	margin-bottom: 20px;
+}
+ul li::before {
+	content: "\2022";
+	color: var(--dark);
+	font-weight: bold;
+	display: inline-block;
+	width: 1em;
+	margin-left: -1em;
 }
 ul li .link {
 	margin: 0 0 5px;
