@@ -144,25 +144,16 @@ p code {
 ul {
 	list-style: none;
 	margin-bottom: 40px;
-}
-ul.projects {
 	padding: 0 15px 0;
 }
 ul li {
 	margin-bottom: 20px;
 }
-ul li::before {
-	content: "\2022";
-	color: var(--dark);
+ul li .label {
 	font-weight: bold;
-	display: inline-block;
-	width: 1em;
-	margin-left: -1em;
-}
-ul li .link {
 	margin: 0 0 5px;
 }
-ul li .link a {
+ul li .label a {
 	text-decoration: none;
 }
 ul li .info {
