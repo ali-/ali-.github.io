@@ -70,6 +70,7 @@ h3 {
 	text-transform: uppercase;
 }
 img.full {
+	margin: 0 0 20px;
 	max-width: 100%;
 }
 .map {
