@@ -146,19 +146,19 @@ ul {
 	margin-bottom: 40px;
 	padding: 0 20px 0;
 }
-ul li {
-	margin-bottom: 20px;
-}
-ul li.projects {
+ul.projects li {
 	list-style: none;
 }
-ul li.projects b {
+ul.projects li b {
 	display: block;
 	font-weight: bold;
 	margin: 0 0 5px;
 }
-ul li.projects b a {
+ul.projects li b a {
 	text-decoration: none;
+}
+ul li {
+	margin-bottom: 20px;
 }
 .width {
 	margin: 0 auto;
