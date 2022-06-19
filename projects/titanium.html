@@ -19,11 +19,11 @@
 <p>Titanium is a static website generator written in C++. It was developed to manage the website you're currently viewing.</p>
 <h3>How it works</h3>
 <codeblock>
-+- compiled<br/>
-+- layouts<br/>
-+- pre<br/>
-| +- index.html<br/>
-+- settings.txt
+- compiled<br/>
+- layouts<br/>
+- pre<br/>
+| - index.html<br/>
+- settings.txt
 </codeblock>
 <p>The software will process a directory with the above structure. All webpages in the <code>/pre</code> sub-directory are headed with settings for the given page. Settings are separated from page content by an <code>&lt;xdata/&gt;</code> tag. The settings tell the software which layout file to use, the page title, and additional meta data that might be useful.</p>
 <h3>Layouts</h3>
