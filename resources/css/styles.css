@@ -144,10 +144,10 @@ p code {
 ul {
 	list-style: square;
 	margin-bottom: 40px;
-	padding: 0 0 0 50px;
+	padding: 0 0 0 40px;
 }
 ul.projects {
-	padding: 0 0 0 30px;
+	padding: 0 0 0 20px;
 }
 ul.projects li {
 	list-style: none;
