@@ -142,22 +142,23 @@ p code {
 	padding: 5px 7px;
 }
 ul {
-	list-style: none;
+	list-style: square;
 	margin-bottom: 40px;
-	padding: 0 15px 0;
+	padding: 0 20px 0;
 }
 ul li {
 	margin-bottom: 20px;
 }
-ul li .label {
+ul li.projects {
+	list-style: none;
+}
+ul li.projects b {
+	display: block;
 	font-weight: bold;
 	margin: 0 0 5px;
 }
-ul li .label a {
+ul li.projects b a {
 	text-decoration: none;
-}
-ul li .info {
-
 }
 .width {
 	margin: 0 auto;
