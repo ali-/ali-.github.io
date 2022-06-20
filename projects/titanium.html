@@ -19,16 +19,26 @@
 <p>Titanium is a static website generator written in C++. It was developed to manage the website you're currently viewing.</p>
 <h3>How it works</h3>
 <codeblock>
-- compiled<br/>
-- layouts<br/>
-- pre<br/>
-| - index.html<br/>
-- settings.txt
+.<br/>
+├─ compiled/<br/>
+├─ layouts/<br/>
+├─ pre/<br/>
+│&nbsp;&nbsp;└─ index.html<br/>
+└─ config.txt
 </codeblock>
-<p>The software will process a directory with the above structure. All webpages in the <code>/pre</code> sub-directory are headed with settings for the given page. Settings are separated from page content by an <code>&lt;xdata/&gt;</code> tag. The settings tell the software which layout file to use, the page title, and additional meta data that might be useful.</p>
+<ul>
+<li><code>compiled/</code> - completed files placed here</li>
+<li><code>layouts/</code> - templates to be applied to precompiled pages</li>
+<li><code>pre/</code> - precompiled HTML pages go here
+<ul>
+<li>The file structure within <code>pre/</code> will be maintained after compilation.</li>
+</ul>
+</li>
+<li><code>config.txt</code> - site information like title, url</li>
+</ul>
+<p>All files in the <code>pre/</code> sub-directory are headed with page variables. They are separated from page content by an <code>&lt;xdata/&gt;</code> tag. These variables are required so the software knows which layout file to use, the page title, and any additional metadata that might be useful during compilation.</p>
 <h3>Layouts</h3>
-<p>Layout files contain all the persistent code wrapping the content of a page. Meta data pulled from the settings will be inserted into a layout, along with the contents of the page. The output will be saved into the <code>/compiled</code> directory where it can be uploaded to the web.</p>
-<p>And that's everything. The tool is basic but it has made managing my website a breeze. Plus it was fun to write!</p>
+<p>Layout files contain tags which will be replaced with page variables. Once the software has applied the correct layout to a page, the output file will be saved into the <code>compiled/</code> directory where it is ready to be uploaded to the web.</p>
 
 <div class="footer"><a href="/projects/titanium.html">powered by <b>titanium</b></a></div>
 </div>
