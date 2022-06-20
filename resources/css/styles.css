@@ -24,6 +24,14 @@ body {
 	font-size: 20px;
 	margin: 0;
 }
+code {
+	background: var(--detail);
+	border-radius: 4px;
+	color: var(--content);
+	font-family: "Moncao", monospace;
+	font-size: 15px;
+	padding: 5px 7px;
+}
 codeblock {
 	background: var(--detail);
 	border-radius: 5px;
@@ -132,14 +140,6 @@ img.full {
 }
 p {
 	line-height: 34px;
-}
-p code {
-	background: var(--detail);
-	border-radius: 4px;
-	color: var(--content);
-	font-family: "Moncao", monospace;
-	font-size: 15px;
-	padding: 5px 7px;
 }
 ul {
 	font-size: 0.9em;
