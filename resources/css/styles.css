@@ -143,15 +143,18 @@ p {
 }
 ul {
 	font-size: 0.9em;
+	line-height: 28px;
 	list-style: square;
 	margin-bottom: 40px;
 	padding: 0 0 0 40px;
 }
 ul.projects {
+	line-height: 25px;
 	padding: 0 0 0 20px;
 }
 ul.projects li {
 	list-style: none;
+	margin-bottom: 20px;
 }
 ul.projects li b {
 	display: block;
@@ -162,7 +165,7 @@ ul.projects li b a {
 	text-decoration: none;
 }
 ul li {
-	margin-bottom: 20px;
+	margin-bottom: 5px;
 }
 .width {
 	margin: 0 auto;
