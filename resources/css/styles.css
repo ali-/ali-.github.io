@@ -17,6 +17,9 @@ a:hover {
 	color: var(--dark);
 	text-decoration: none;
 }
+b {
+	color: var(--header);
+}
 body {
 	background: var(--background);
 	color: var(--content);
@@ -142,11 +145,10 @@ p {
 	line-height: 34px;
 }
 ul {
-	font-size: 0.9em;
 	line-height: 28px;
 	list-style: square;
 	margin-bottom: 40px;
-	padding: 0 0 0 40px;
+	padding: 0 0 0 20px;
 }
 ul.projects {
 	line-height: 25px;
