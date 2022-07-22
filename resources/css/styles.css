@@ -144,6 +144,9 @@ img.full {
 p {
 	line-height: 34px;
 }
+p b {
+	color: var(--header);
+}
 ul {
 	line-height: 28px;
 	list-style: square;
