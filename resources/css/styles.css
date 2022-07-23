@@ -153,22 +153,6 @@ ul {
 	margin-bottom: 40px;
 	padding: 0;
 }
-ul.projects {
-	line-height: 25px;
-	padding: 0 0 0 10px;
-}
-ul.projects li {
-	list-style: none;
-	margin-bottom: 20px;
-}
-ul.projects li b {
-	display: block;
-	font-weight: bold;
-	margin: 0 0 5px;
-}
-ul.projects li b a {
-	text-decoration: none;
-}
 ul li {
 	list-style: none;
 	margin-bottom: 5px;
@@ -178,6 +162,27 @@ ul li:before {
 	content: "—";
 	padding-right: 5px;
 	text-indent: -5px;
+}
+ul.projects {
+	line-height: 25px;
+	padding: 0 0 0 10px;
+}
+ul.projects li {
+	list-style: none;
+	margin-bottom: 20px;
+}
+ul.projects li:before {
+	content: "";
+	padding: 0;
+	text-indent: 0;
+}
+ul.projects li b {
+	display: block;
+	font-weight: bold;
+	margin: 0 0 5px;
+}
+ul.projects li b a {
+	text-decoration: none;
 }
 .width {
 	margin: 0 auto;
