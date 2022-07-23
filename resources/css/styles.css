@@ -143,14 +143,15 @@ img.full {
 	margin: 0;
 }
 p {
-	line-height: 34px;
+	line-height: 36px;
+	margin-bottom: 30px;
 }
 p b {
 	color: var(--header);
 }
 ul {
-	line-height: 34px;
-	margin: 0 0 40px 25px;
+	line-height: 36px;
+	margin: 0 0 30px 25px;
 	padding: 0;
 	position: relative;
 }
