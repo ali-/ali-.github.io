@@ -150,8 +150,8 @@ p b {
 }
 ul {
 	line-height: 28px;
-	margin: 0 0 40px 25px;
-	padding: 0;
+	margin: 0 0 40px 0;
+	padding: 0 0 0 25px;
 	position: relative;
 }
 ul li {
@@ -175,7 +175,7 @@ ul.projects li {
 }
 ul.projects li:before {
 	content: "";
-	padding: 0;
+	left: 0;
 	text-indent: 0;
 }
 ul.projects li b {
