@@ -170,7 +170,14 @@ ul.projects li b a {
 	text-decoration: none;
 }
 ul li {
+	list-style: none;
 	margin-bottom: 5px;
+}
+ul li:before {
+	color: var(--header);
+	content: "—";
+	padding-right: 5px;
+	text-indent: -5px;
 }
 .width {
 	margin: 0 auto;
