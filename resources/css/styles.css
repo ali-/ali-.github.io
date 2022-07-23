@@ -150,18 +150,20 @@ p b {
 }
 ul {
 	line-height: 28px;
-	margin-bottom: 40px;
+	margin-bottom: 0 0 40px 25px;
 	padding: 0;
+	position: relative;
 }
 ul li {
 	list-style: none;
 	margin-bottom: 5px;
+	padding: 0;
 }
 ul li:before {
 	color: var(--header);
 	content: "—";
-	padding-right: 5px;
-	text-indent: -5px;
+	left: -20px;
+	position: absolute;
 }
 ul.projects {
 	line-height: 25px;
