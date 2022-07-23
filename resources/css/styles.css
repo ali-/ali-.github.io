@@ -151,7 +151,7 @@ p b {
 ul {
 	line-height: 28px;
 	margin-bottom: 40px;
-	padding: 0 0 0 20px;
+	padding: 0;
 }
 ul.projects {
 	line-height: 25px;
