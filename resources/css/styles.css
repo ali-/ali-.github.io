@@ -179,12 +179,9 @@ ul.projects li:before {
 	left: 0;
 	text-indent: 0;
 }
-ul.projects li b {
+ul.projects li a {
 	display: block;
-	font-weight: bold;
 	margin: 0 0 5px;
-}
-ul.projects li b a {
 	text-decoration: none;
 }
 .width {
