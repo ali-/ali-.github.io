@@ -23,19 +23,25 @@
 .<br/>
 ├─ compiled/<br/>
 ├─ layouts/<br/>
+├─ modules/<br/>
 ├─ pre/<br/>
 │&nbsp;&nbsp;└─ index.html<br/>
 └─ config.txt
 </codeblock>
 <ul>
-<li><code>compiled/</code> &mdash; completed files placed here</li>
-<li><code>layouts/</code> &mdash; templates to be applied to precompiled pages</li>
-<li><code>pre/</code> &mdash; precompiled HTML pages go here. The file structure inside will be maintained after compilation.</li>
-<li><code>config.txt</code> &mdash; site information like title, url</li>
+<li><code>compiled/</code> &mdash; processed files placed here</li>
+<li><code>layouts/</code> &mdash; layout templates wrapping page content</li>
+<li><code>modules/</code> &mdash; modular HTML inserted within pages and layouts</li>
+<li><code>pre/</code> &mdash; precompiled HTML pages go here. The file structure inside is maintained after compilation.</li>
+<li><code>config.txt</code> &mdash; metadata used across the website</li>
 </ul>
-<p>All files in the <code>pre/</code> sub-directory are headed with page variables. They are separated from page content by an <code>&lt;xdata/&gt;</code> tag. These variables are required so the software knows which layout file to use, the page title, and any additional metadata that might be useful during compilation.</p>
+<p>All files in the <code>pre/</code> sub-directory are headed with parameters separated from the content by an <code>&lt;xdata/&gt;</code> tag. These parameters specify which layout file to use, the page title, and any additional metadata to be passed to the layout file before compilation.</p>
 <h3>Layouts</h3>
-<p>Layout files contain tags which will be replaced with page variables. Once the software has applied the correct layout to a page, the output file will be saved into the <code>compiled/</code> directory where it is ready to be uploaded to the web.</p>
+<p>Each page can specify a layout file. The file contains a <code>&#123;&#123;content&#125;&#125;</code> tag where page data will be inserted. Once the software has processed a page, the output is saved into the <code>compiled/</code> directory where it is ready for production.</p>
+<h3>Modules</h3>
+<p>Modules are used to handle repeatable HTML across the website helping adhere to the <a href="https://en.wikipedia.org/wiki/Don%27t_repeat_yourself" target="_blank">DRY</a> principle. They are called by the module tag:</p>
+<codeblock>&#123;&#123;module="name" parameter="value"&#125;&#125;</codeblock>
+<p>The tag informs the software where in the page to insert the corresponding file from the <code>modules/</code> sub-directory. Any number of parameters can be passed alongside a module. The feature provides a clean way to manage complex elements inside page files.</p>
 
 <div class="footer"><a href="https://ali.af/projects/titanium.html">powered by titanium</a></div>
 </div>
