@@ -1,6 +1,6 @@
 <html>
 <head>
-<title>Dari/English dictionary for iOS - ali.af</title>
+<title>Dari/English dictionary - ali.af</title>
 <link href="https://ali.af/resources/css/styles.css" rel="stylesheet"/>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -15,18 +15,27 @@
 </div>
 <div class="content">
 <div class="width">
-<h2>Dari/English dictionary for iOS</h2>
+<h2>Dari/English dictionary</h2>
 <h3>About</h3>
-<p>The Persian language is written in cursive and letter forms may vary depending on position within a word. This can make learning to read difficult so I developed an iOS app to make the process easier.</p>
+<p>Although dialects of the Persian language spoken in Afghanistan and Iran are mutually intelligible, there are enough differences between them for the Afghan variant to merit it's own dictionary.</p>
 <a href="https://ali.af/resources/img/dari-ios.jpg" target="_blank"><img class="full" src="https://ali.af/resources/img/dari-ios.jpg"/></a>
-<h3>Features</h3>
+<h3>Development</h3>
+<p>To interface with the dictionary database I wrote an iOS application. Core functionality is complete and the features currently available are:</p>
 <ul>
-<li><b>English & Dari search</b> &mdash; queries can be written in either language</li>
-<li><b>Script decomposition</b> &mdash; letters isolated for easier identification</li>
-<li><b>Contextual forms</b> &mdash; view all forms of a letter</li>
+<li><b>Dari & English search</b><br/>Queries can be written in either Dari or English</li>
+<li><b>Script decomposition</b><br/>Words are split into their composite letters for easier identification</li>
+<li><b>Contextual forms</b><br/>Ability to view all contextual forms of a letter</li>
 </ul>
-<h3>Download</h3>
-<p>The source code is available for download on <a href="https://github.com/ali-/dari" target="_blank">github</a>.</p>
+<p>Because there are no open-source data sets available I have been writing the dictionary from scratch. The plan is to focus on a few hundred of the most common words and then progressively expand on it.</p>
+<h3>Roadmap</h3>
+<p>Finalizing the database design takes precedence, but some features I would like to implement going forward are:</p>
+<ul>
+<li><b>Prefix/Suffix support</b></li>
+<li><b>Example sentence database</b></li>
+<li><b>SwiftUI rewrite</b></li>
+</ul>
+<h3>Source Code</h3>
+<p>The dictionary database is not ready for release at this time. Source code for the iOS application is available for download on <a href="https://github.com/ali-/dari" target="_blank">github</a>. The project was written entirely in Swift.</p>
 
 <div class="footer"><a href="https://ali.af/projects/titanium.html">powered by titanium</a></div>
 </div>
