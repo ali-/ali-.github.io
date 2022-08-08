@@ -27,6 +27,12 @@ body {
 	font-size: 20px;
 	margin: 0;
 }
+blockquote {
+	background: var(--detail);
+	border-left: 3px solid var(--blue);
+	font-size: 0.95em;
+	padding: 15px 25px;
+}
 code {
 	background: var(--detail);
 	border-radius: 4px;
