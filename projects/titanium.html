@@ -42,6 +42,15 @@
 <p>Modules are used to handle repeatable HTML across the website helping adhere to the <a href="https://en.wikipedia.org/wiki/Don%27t_repeat_yourself" target="_blank">DRY</a> principle. They are called by the module tag:</p>
 <codeblock>&#123;&#123;module="name" parameter="value"&#125;&#125;</codeblock>
 <p>The tag informs the software where in the page to insert the corresponding file from the <code>modules/</code> sub-directory. Any number of parameters can be passed alongside a module. The feature provides a clean way to manage complex design elements of pages.</p>
+<h3>Foreach</h3>
+<p>To simplify building directory indexes like the <a href="https://ali.af/projects">projects</a> page, I implemented a <code>&#123;&#123;foreach&#125;&#125;</code> tag that is structred like so:</p>
+<codeblock>
+&#123;&#123;foreach="projects" by="date" category="software" order="desc"&#125;&#125;<br/>
+&nbsp;&nbsp;&lt;a href="&#123;&#123;this.url&#125;&#125;"&gt;&#123;&#123;this.title&#125;&#125;&lt;/a&gt;<br/>
+&nbsp;&nbsp;&#123;&#123;this.description&#125;&#125;<br/>
+&#123;&#123;/foreach&#125;&#125;
+</codeblock>
+<p>The first parameter, <code>foreach</code> specifies the path of any sub-directory to iterate through; where the index page for that directory is ignored. The optional <code>by</code> and <code>order</code> parameters determine how to order items within the directory. All other parameters, in this case <code>category</code> are logical equivalence checks. The parameter tells the software to display items only if the category is equal to "software". Finally, all of the <code>&#123;&#123;this.*&#125;&#125;</code> tags insert page specific parameters from the page's <code>&lt;xdata/&gt;</code>. The result is a list of files that is updated automatically as they are added.</p>
 
 <div class="footer"><a href="https://ali.af/projects/titanium.html">powered by titanium</a></div>
 </div>
