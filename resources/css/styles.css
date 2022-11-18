@@ -154,6 +154,9 @@ p {
 	line-height: 36px;
 	margin-bottom: 30px;
 }
+p a {
+	text-decoration: underline;
+}
 p b {
 	color: var(--header);
 }
