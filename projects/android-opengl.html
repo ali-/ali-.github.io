@@ -1,0 +1,48 @@
+<html>
+<head>
+<title>Space shooter for Android - ali.af</title>
+<link href="https://ali.af/resources/css/styles.css" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+</head>
+<body>
+<div class="container">
+<div class="navigation">
+<div class="width">
+<h1><a href="https://ali.af/">علی</a></h1>
+<a href="https://ali.af/projects">projects</a>
+</div>
+</div>
+<div class="content">
+<div class="width">
+<h2>Space shooter for Android</h2>
+<p>I wanted to familiarize myself with Android so I chose to make a game using Kotlin and the OpenGL ES graphics library.</p>
+<a href="https://ali.af/resources/img/android-opengl.png" target="_blank"><img class="full" src="https://ali.af/resources/img/android-opengl.png"/></a>
+<h3>Development</h3>
+<p>I had the idea to make a simple, arcade-style space shooter. Having never worked with Kotlin or OpenGL, I checked the <a href="https://developer.android.com/develop/ui/views/graphics/opengl" target="_blank">android developer</a> documentation and found a great guide to get started. A <code>GLSurfaceView</code> is implemented inside which you can draw graphics. The view has a renderer with the following methods of importance:</p>
+<ul>
+<li><code>onDrawFrame</code> called once per frame to draw all objects</li>
+<li><code>onSurfaceChanged</code> called when view changes</li>
+<li><code>onSurfaceCreated</code> called before drawing first frame</li>
+</ul>
+<p>I created a superclass, <code>Object</code>, to use for all objects that will be rendered within the game view. Three derived classes: <code>Player</code>, <code>Enemy</code>, and <code>Projectile</code>, handle implementation of the corresponding objects. For now the geometry of each object is defined manually. A method in the superclass was made to check collision between two objects. It's just basic 2d-collision code I found in the <a href="https://developer.mozilla.org/en-US/docs/Games/Techniques/2D_collision_detection" target="_blank">mozilla developer</a> documentation:</p>
+<codeblock>
+fun checkCollision(other: Vector2D): Boolean &#123;<br/>
+&nbsp;&nbsp;val a = Box(position)<br/>
+&nbsp;&nbsp;val b = Box(other)<br/>
+&nbsp;&nbsp;if (a.x &lt; b.x + b.s && a.x + a.s &gt; b.x && a.y &lt; b.y + b.s && a.s + a.y &gt; b.y) &#123;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;return true<br/>
+&nbsp;&nbsp;&#125;<br/>
+&nbsp;&nbsp;return false<br/>
+&#125;
+</codeblock>
+<p>The project is currently complete though in the future I would like to write a loader for <code>.obj</code> files. Some more polish with particle effects would be fun to work on too.</p>
+<h3>Source Code</h3>
+<p>Source code for the Android application is available on <a href="https://github.com/ali-/android-opengl" target="_blank">github</a>.</p>
+
+<div class="footer"><a href="https://ali.af/projects/titanium.html">powered by titanium</a></div>
+</div>
+</div>
+</div>
+</body>
+</html>
