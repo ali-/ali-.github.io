@@ -160,6 +160,21 @@ p a {
 p b {
 	color: var(--header);
 }
+.tag {
+	background: var(--dark);
+	border-radius: 3px;
+	color: #000;
+	display: inline-block;
+	float: left;
+	font-size: 0.65em;
+	font-weight: bold;
+	padding: 5px 7px;
+	letter-spacing: 0.5px;
+	line-height: 1.0em;
+	margin: 3px 5px 0 0;
+	text-shadow: #333 0 0 1px;
+	text-transform:uppercase;
+}
 ul {
 	line-height: 36px;
 	margin: 0 0 30px 25px;
@@ -181,6 +196,7 @@ ul.projects {
 	margin-left: 10px;
 }
 ul.projects li {
+	font-size: 0.9em;
 	list-style: none;
 	margin-bottom: 20px;
 }
@@ -191,6 +207,7 @@ ul.projects li:before {
 }
 ul.projects li a {
 	display: block;
+	font-size: 1.1em;
 	margin: 0 0 5px;
 }
 .width {
