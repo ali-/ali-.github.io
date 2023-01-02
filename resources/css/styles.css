@@ -104,25 +104,39 @@ img.full {
 	overflow: hidden;
 	position: relative;
 }
-.map img {
+.map #location {
+	display: block;
+	opacity: 0;
+	position: absolute;
+	top: 0;
+	left: 0;
+	transition: opacity ease-in 0.25s;
+	width: 100%;
+	z-index: -1000;
+}
+.map .background {
 	filter: invert(1);
 	opacity: 0.075;
 	width: 100%;
 }
-.map a.node {
+.map node {
 	background: var(--blue);
 	border-radius: 3px;
 	overflow: hidden;
 	position: absolute;
 	height: 3px;
+	transition: ease-in 0.15s;
 	width: 3px;
 	z-index: 10;
 }
-.map a.node:hover {
+.map node:hover {
+	border-radius: 5px;
+	margin: -2px 0 0 -2px;
 	overflow: visible;
+	padding: 2px;
 	z-index: 100;
 }
-.map a.node span {
+.map node span {
 	background: var(--blue);
 	border: 1px solid #000;
 	border-radius: 2px;
@@ -136,8 +150,11 @@ img.full {
 	transition: 0.25s ease-in;
 	white-space: nowrap;
 }
-.map a.node:hover span {
+.map node:hover span {
 	opacity: 1;
+}
+.map node.now, .map node.now span {
+	background: red;
 }
 .navigation {
 	font-size: 18px;
