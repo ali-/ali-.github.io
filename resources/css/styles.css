@@ -95,8 +95,9 @@ img.full {
 	max-width: 100%;
 }
 .map {
-	background: var(--detail) url('./resources/img/worldmap.png') no-repeat;
+	background: url('./resources/img/worldmap.png') no-repeat;
 	background-blend-mode: screen;
+	background-color: var(--detail);
 	background-size: 100%;
 	border-radius: 5px;
 	border: 1px solid #111;
