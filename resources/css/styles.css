@@ -99,6 +99,7 @@ img.full {
 	background-blend-mode: screen;
 	background-color: var(--detail);
 	background-size: 100%;
+	border-radius: 7px;
 	font-family: -apple-system, BlinkMacSystemFont, sans-serif;
 	font-size: 12px;
 	height: 445px;
