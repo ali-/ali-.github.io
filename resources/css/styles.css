@@ -45,7 +45,7 @@ code {
 }
 codeblock {
 	background: var(--detail);
-	border-radius: 5px;
+	border-radius: 7px;
 	color: var(--content);
 	display: block;
 	font-family: "Moncao", monospace;
@@ -99,8 +99,6 @@ img.full {
 	background-blend-mode: screen;
 	background-color: var(--detail);
 	background-size: 100%;
-	border-radius: 5px;
-	border: 1px solid #111;
 	font-family: -apple-system, BlinkMacSystemFont, sans-serif;
 	font-size: 12px;
 	height: 445px;
