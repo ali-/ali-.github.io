@@ -110,6 +110,8 @@ img.full {
 .map #label {
 	background: #000;
 	bottom: 0;
+	color: #FFF;
+	font-weight: bold;
 	opacity: 0.5;
 	padding: 10px;
 	position: absolute;
