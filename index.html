@@ -21,42 +21,47 @@
 <div class="map">
 <script type="text/javascript">
 function hide(location) {
+	const label = document.getElementById('label');
+	label.style.zIndex = '-1000';
 	location.style.zIndex = '-1000';
 	location.style.opacity = '0';
 }
-function show(src) {
+function show(node) {
+	const label = document.getElementById('label');
 	const location = document.getElementById('location');
-	location.setAttribute('src', src);
+	label.style.zIndex = '1500';
+	label.textContent = node.getAttribute('city');
+	location.setAttribute('src', node.getAttribute('data'));
 	location.style.zIndex = '1000';
 	location.style.opacity = '1';
 }
 </script>
 <img id="location" onclick="hide(this);"/>
-<node style="top:28.5%;left:14%;"><span>Los Angeles</span></node>
-<node class="now" style="top:26.75%;left:13.5%;" data="https://ali.af/resources/img/map/us_sf.jpg" onclick="show(this.getAttribute('data'));"><span>San Francisco</span></node>
-<node style="top:26%;left:14.25%;"><span>Lake Tahoe</span></node>
-<node style="top:27.75%;right:13.5%;"><span>Tokyo</span></node>
-<node style="top:28%;right:14.5%;"><span>Kyoto</span></node>
-<node style="top:20%;left:48.0%;"><span>Paris</span></node>
-<node style="top:23%;left:48.5%;"><span>Marseille</span></node>
-<node style="top:35.75%;left:3%;"><span>Honolulu</span></node>
-<node style="top:37.75%;left:4.25%;"><span>Hilo</span></node>
-<node style="top:25.75%;left:25.75%;"><span>Washington DC</span></node>
-<node style="top:19%;left:49.6%;"><span>Frankfurt</span></node>
-<node style="top:20.5%;left:50.25%;"><span>Munich</span></node>
-<node style="top:18%;left:47.0%;"><span>London</span></node>
-<node style="top:10%;left:6.25%;"><span>Fairbanks</span></node>
-<node style="top:24.75%;left:26.75%;"><span>New York City</span></node>
-<node style="top:20.5%;left:13.5%;"><span>Chilliwack</span></node>
-<node style="top:15.5%;left:13.6%;"><span>Fort St. John</span></node>
-<node style="top:12.5%;left:10%;"><span>Whitehorse</span></node>
-<node style="top:22.5%;left:15.25%;"><span>Twin Falls</span></node>
-<node style="top:24.5%;left:16.0%;"><span>Salt Lake City</span></node>
-<node style="top:31%;left:45%;"><span>Marrakech</span></node>
-<node style="top:22.25%;left:50.5%;"><span>Venice</span></node>
-<node style="top:24.25%;left:50.4%;"><span>Rome</span></node>
+<node style="top:28.5%;left:14%;" city="Los Angeles"></node>
+<node style="top:26.75%;left:13.5%;" class="now" onclick="show(this);" data="https://ali.af/resources/img/map/us_sf.jpg" city="San Francisco"></node>
+<node style="top:26%;left:14.25%;" city="Lake Tahoe"></node>
+<node style="top:27.75%;right:13.5%;" city="Tokyo"></node>
+<node style="top:28%;right:14.5%;" city="Kyoto"></node>
+<node style="top:20%;left:48.0%;" city="Paris"></node>
+<node style="top:23%;left:48.5%;" city="Marseille"></node>
+<node style="top:35.75%;left:3%;" city="Honolulu"></node>
+<node style="top:37.75%;left:4.25%;" city="Hilo"></node>
+<node style="top:25.75%;left:25.75%;" city="Washington DC"></node>
+<node style="top:19%;left:49.6%;" city="Frankfurt"></node>
+<node style="top:20.5%;left:50.25%;" city="Munich"></node>
+<node style="top:18%;left:47.0%;" city="London"></node>
+<node style="top:10%;left:6.25%;" city="Fairbanks"></node>
+<node style="top:24.75%;left:26.75%;" city="New York City"></node>
+<node style="top:20.5%;left:13.5%;" city="Chilliwack"></node>
+<node style="top:15.5%;left:13.6%;" city="Fort St. John"></node>
+<node style="top:12.5%;left:10%;" city="Whitehorse"></node>
+<node style="top:22.5%;left:15.25%;" city="Twin Falls"></node>
+<node style="top:24.5%;left:16.0%;" city="Salt Lake City"></node>
+<node style="top:31%;left:45%;" city="Marrakech"></node>
+<node style="top:22.25%;left:50.5%;" city="Venice"></node>
+<node style="top:24.25%;left:50.4%;" city="Rome"></node>
+<span id="label"></span>
 </div>
-
 <div class="footer"><a href="https://ali.af/projects/titanium.html">powered by titanium</a></div>
 </div>
 </div>
