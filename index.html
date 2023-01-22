@@ -16,7 +16,7 @@
 <div class="content">
 <div class="width">
 <h2>Hello World</h2>
-<p>My name is Ali, I'm a Software Engineer in the US. I enjoy building all types of things. Some of my hobbies include being outdoors, weightlifting, kendo, and traveling. So far I have visited 23 cities in 8 countries.</p>
+<p>My name is Ali, I'm a Software Engineer in the US. I enjoy building all types of things. Some of my hobbies include being outdoors, weightlifting, kendo, and traveling. So far I have visited 24 cities in 8 countries.</p>
 <p>You can check out the <a href="https://ali.af/projects">projects</a> page to see what I've been working on. Or you can see some code examples on my <a href="https://github.com/ali-" target="_blank">github</a>. Thanks for visiting!</p>
 <div class="map">
 <script type="text/javascript">
@@ -36,12 +36,14 @@ function show(node) {
 	location.style.opacity = '1';
 }
 </script>
+<img class="background" src="https://ali.af/resources/img/map/background.png"/>
 <img id="location" onclick="hide(this);"/>
+<span id="label"></span>
 <node style="top:28.5%;left:14%;" city="Los Angeles"></node>
-<node style="top:26.75%;left:13.5%;" class="now" onclick="show(this);" data="https://ali.af/resources/img/map/us_sf.jpg" city="San Francisco"></node>
+<node style="top:26.75%;left:13.5%;" city="San Francisco" data="https://ali.af/resources/img/map/us_sf.jpg" onclick="show(this);"></node>
 <node style="top:26%;left:14.25%;" city="Lake Tahoe"></node>
-<node style="top:27.75%;left:86%;" city="Tokyo"></node>
-<node style="top:28%;left:85%;" city="Kyoto"></node>
+<node style="top:28%;left:85.8%;" city="Tokyo" class="now"></node>
+<node style="top:28.4%;left:84.75%;" city="Kyoto"></node>
 <node style="top:20%;left:48.0%;" city="Paris"></node>
 <node style="top:23%;left:48.5%;" city="Marseille"></node>
 <node style="top:35.75%;left:3%;" city="Honolulu"></node>
@@ -60,8 +62,9 @@ function show(node) {
 <node style="top:31%;left:45%;" city="Marrakech"></node>
 <node style="top:22.25%;left:50.5%;" city="Venice"></node>
 <node style="top:24.25%;left:50.4%;" city="Rome"></node>
-<span id="label"></span>
+<node style="top:24.25%;left:86.3%;" city="Hakodate"></node>
 </div>
+
 <div class="footer"><a href="https://ali.af/projects/titanium.html">powered by titanium</a></div>
 </div>
 </div>
