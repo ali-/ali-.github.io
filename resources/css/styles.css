@@ -104,7 +104,7 @@ hr:after {
 img.full {
 	display: block;
 	margin: 0 auto 30px;
-	max-height: 500px;
+	max-height: 600px;
 	max-width: 100%;
 }
 .map {
