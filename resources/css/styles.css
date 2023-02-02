@@ -217,6 +217,9 @@ table tr.header {
 table tr td {
 	padding: 10px;
 }
+table tr td.right {
+	text-align: right;
+}
 .tag {
 	background: var(--dark);
 	border-radius: 3px;
