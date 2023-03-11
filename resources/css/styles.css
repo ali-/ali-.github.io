@@ -199,7 +199,6 @@ p b {
 	color: var(--header);
 }
 table {
-	display: block;
 	margin: 20px 0 30px;
 	width: 100%;
 }
