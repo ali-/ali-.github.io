@@ -1,73 +1,22 @@
 <html>
 <head>
-<title>Index - ali.af</title>
-<link href="https://ali.af/resources/css/styles.css" rel="stylesheet"/>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+	<title>Index - ali.af</title>
+	<link href="https://ali.af/resources/css/styles.css" rel="stylesheet"/>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 </head>
 <body>
-<div class="container">
-<div class="navigation">
-<div class="width">
-<h1><a href="https://ali.af/">علی</a></h1>
-<a href="https://ali.af/projects">projects</a>
-</div>
-</div>
-<div class="content">
-<div class="width">
-<h2>Hello World</h2>
+	<div class="container">
+		<div class="navigation">
+			<h1><a href="https://ali.af/">علی</a></h1>
+			<a href="https://ali.af/projects">projects</a>
+		</div>
+		<div class="content">
+			<h2>Hello World</h2>
 <p>My name is Ali, I'm a Software Engineer in the US. I enjoy building all types of things. Some of my hobbies include being outdoors, weightlifting, kendo, and traveling. So far I have visited 24 cities across 8 countries.</p>
 <p>You can check out the <a href="https://ali.af/projects">projects</a> page to see what I've been working on. Or you can see some code examples on my <a href="https://github.com/ali-" target="_blank">github</a>. Thanks for visiting!</p>
-<div class="map">
-<script type="text/javascript">
-function hide(location) {
-	const label = document.getElementById('label');
-	label.style.zIndex = '-1000';
-	location.style.zIndex = '-1000';
-	location.style.opacity = '0';
-}
-function show(node) {
-	const label = document.getElementById('label');
-	const location = document.getElementById('location');
-	label.style.zIndex = '1500';
-	label.textContent = node.getAttribute('city');
-	location.setAttribute('src', node.getAttribute('data'));
-	location.style.zIndex = '1000';
-	location.style.opacity = '1';
-}
-</script>
-<img class="background" src="https://ali.af/resources/img/map/background.png"/>
-<img id="location" onclick="hide(this);"/>
-<span id="label"></span>
-<node style="top:28.5%;left:14%;" city="Los Angeles"></node>
-<node class="now" style="top:26.75%;left:13.5%;" city="San Francisco" data="https://ali.af/resources/img/map/us_sf.jpg" onclick="show(this);"></node>
-<node style="top:26%;left:14.25%;" city="Lake Tahoe"></node>
-<node style="top:28%;left:85.8%;" city="Tokyo"></node>
-<node style="top:28.4%;left:84.75%;" city="Kyoto" data="https://ali.af/resources/img/map/jp_kyoto.jpg" onclick="show(this);"></node>
-<node style="top:20%;left:48.0%;" city="Paris"></node>
-<node style="top:23%;left:48.5%;" city="Marseille"></node>
-<node style="top:35.75%;left:3%;" city="Honolulu"></node>
-<node style="top:37.75%;left:4.25%;" city="Hilo"></node>
-<node style="top:25.75%;left:25.75%;" city="Washington DC"></node>
-<node style="top:19%;left:49.6%;" city="Frankfurt"></node>
-<node style="top:20.5%;left:50.25%;" city="Munich"></node>
-<node style="top:18%;left:47.0%;" city="London"></node>
-<node style="top:10%;left:6.25%;" city="Fairbanks"></node>
-<node style="top:24.75%;left:26.75%;" city="New York City"></node>
-<node style="top:20.5%;left:13.5%;" city="Chilliwack"></node>
-<node style="top:15.5%;left:13.6%;" city="Fort St. John"></node>
-<node style="top:12.5%;left:10%;" city="Whitehorse"></node>
-<node style="top:22.5%;left:15.25%;" city="Twin Falls"></node>
-<node style="top:24.5%;left:16.0%;" city="Salt Lake City"></node>
-<node style="top:31%;left:45%;" city="Marrakech"></node>
-<node style="top:22.25%;left:50.5%;" city="Venice"></node>
-<node style="top:24.25%;left:50.4%;" city="Rome"></node>
-<node style="top:24.25%;left:86.3%;" city="Hakodate" data="https://ali.af/resources/img/map/jp_hakodate.jpg" onclick="show(this);"></node>
-</div>
-
-<div class="footer"><a href="https://ali.af/projects/titanium.html">powered by titanium</a></div>
-</div>
-</div>
-</div>
+		</div>
+		<div class="footer"><a href="https://ali.af/projects/titanium.html">powered by titanium</a></div>
+	</div>
 </body>
 </html>
