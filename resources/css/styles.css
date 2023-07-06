@@ -8,7 +8,7 @@
   --content: #C0C5D3;
   --dark: #40464C;
   --detail: #13171C;
-  --header: #E0E5F3;
+  --header: #FFF;
 }
 html {
 	background: var(--background);
