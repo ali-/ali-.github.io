@@ -294,7 +294,8 @@ navigation .logo {
 		max-width: 100%;
 	}
 	content post img.full {
-		max-height: 320px;
+		height: auto;
+		width: 100%;
 	}
 	content ul.cards li {
 		width: 50%;
