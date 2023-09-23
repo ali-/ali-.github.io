@@ -70,7 +70,7 @@ container {
 
 content {
 	display: block;
-	margin: 0 30px 20px;
+	margin: 0 20px 20px;
 }
 
 content post {
@@ -263,7 +263,7 @@ navigation {
 	font-weight: bold;
 	height: 35px;
 	line-height: 35px;
-	margin: 0 30px 20px;
+	margin: 0 20px 20px;
 	padding: 20px 0;
 	text-align: right;
 }
@@ -286,8 +286,8 @@ navigation .logo {
 	codeblock {
 		border-width: 1px 0;
 		border-radius: 0;
-		margin: 0 -30px 20px;
-		padding: 30px;
+		margin: 0 -20px 20px;
+		padding: 20px;
 		overflow-x: scroll;
 	}
 	container {
