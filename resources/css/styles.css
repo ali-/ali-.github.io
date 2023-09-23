@@ -76,7 +76,6 @@ content {
 content post {
 	display: block;
 	letter-spacing: 0.25px;
-	overflow-x: hidden;
 }
 
 content post img.full {
