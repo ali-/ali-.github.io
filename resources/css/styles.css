@@ -78,6 +78,12 @@ content post {
 	letter-spacing: 0.25px;
 }
 
+content post img.full {
+	display: block;
+	margin: 0 auto;
+	max-height: 640px;
+}
+
 content post p {
 	line-height: 30px;
 	margin: 0 0 20px;
