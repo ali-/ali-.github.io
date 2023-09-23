@@ -294,6 +294,9 @@ navigation .logo {
 	container {
 		max-width: 100%;
 	}
+	content post img.full {
+		max-height: 320px;
+	}
 	content ul.cards li {
 		width: 50%;
 	}
