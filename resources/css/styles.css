@@ -279,8 +279,8 @@ navigation .logo {
 	height: 35px;
 }
 
-
-@media only screen and (max-device-width: 1000px) {
+/* Mobile Styles */
+@media screen and (max-width: 767px) {
 	html {
 		background-size: 300% auto;
 	}
