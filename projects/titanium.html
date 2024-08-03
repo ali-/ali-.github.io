@@ -1,19 +1,20 @@
 <html>
 <head>
 	<title>Titanium - ali</title>
-	<link href="https://ali-.github.io/resources/css/styles.css" rel="stylesheet"/>
-	<meta charset="utf-8">
+	<link href="https://ali-.github.io/resources/css/styles.css" rel="stylesheet" type="text/css"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+	<meta charset="utf-8">
 </head>
 <body>
 	<container>
 		<navigation>
 			<a href="https://ali-.github.io/"><img alt="ali" class="logo" src="https://ali-.github.io/resources/img/logo.png"></a>
-			<a href="https://ali-.github.io/projects">projects</a>
+			<links>
+				<a href="https://ali-.github.io/projects">projects</a>
+			</links>
 		</navigation>
 		<content>
 			<h2>Titanium</h2>
-<post>
 <p>Titanium is a static website generator written in C++. It was developed to manage the website you're currently viewing.</p>
 <h3>How it works</h3>
 <codeblock>
@@ -48,7 +49,6 @@
 &#123;&#123;/foreach&#125;&#125;
 </codeblock>
 <p>The tag inserts its content for each file in the path specified by the first parameter, <code>foreach</code> with the exception of the index for that path. The optional <code>by</code> and <code>order</code> parameters determine how to order items within the directory. All other parameters, in this case <code>category</code> are logical equivalence checks. Here the tag is stating to only list files where the category equals "software". The <code>&#123;&#123;this.*&#125;&#125;</code> tags insert page specific parameters from each page's <code>&lt;xdata/&gt;</code>. The result is a list of files that is updated automatically as they are added.</p>
-</post>
 		</content>
 		<footer><a href="https://ali-.github.io/projects/titanium.html">powered by titanium</a></footer>
 	</container>
