@@ -61,6 +61,7 @@
 		inset: 0;
 		pointer-events: auto;
 		position: fixed;
+		touch-action: none;
 		width: 100%;
 		z-index: -10;
 	}
@@ -267,20 +268,83 @@
 	addEventListener("mouseup", e => {
 		if (!dragging) return;
 		dragging = false;
-		if (!moved && e.button === 0) {
-			const r = canvas.getBoundingClientRect();
-			const hit = pickBody(e.clientX - r.left, e.clientY - r.top);
-			if (hit) {
-				selectedBody = hit;
-				const p = posPx(hit);
-				startPanX = panX;
-				startPanY = panY;
-				targetPanX = panX + (w * 0.5 - p.x);
-				targetPanY = panY + (h * 0.5 - p.y);
-				focusT = 0;
-			}
-		}
+		if (!moved && e.button === 0) selectAt(e.clientX, e.clientY);
 	});
+
+	function selectAt(clientX, clientY) {
+		const r = canvas.getBoundingClientRect();
+		const hit = pickBody(clientX - r.left, clientY - r.top);
+		if (!hit) return;
+		selectedBody = hit;
+		const p = posPx(hit);
+		startPanX = panX;
+		startPanY = panY;
+		targetPanX = panX + (w * 0.5 - p.x);
+		targetPanY = panY + (h * 0.5 - p.y);
+		focusT = 0;
+	}
+
+	// Touch: one finger pans, two fingers pinch-zoom (and pan by midpoint), tap selects.
+	let touchMode = null, pinchDist = 0, tapX = 0, tapY = 0, lastTX = 0, lastTY = 0;
+	function touchMid(t) {
+		return { x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 };
+	}
+	function touchDist(t) {
+		return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+	}
+	function touchBegin(t) {
+		if (t.length >= 2) {
+			const m = touchMid(t);
+			touchMode = "pinch";
+			pinchDist = touchDist(t) || 1;
+			lastTX = m.x; lastTY = m.y;
+			moved = true;
+		} else if (t.length === 1) {
+			touchMode = "pan";
+			lastTX = t[0].clientX; lastTY = t[0].clientY;
+		} else {
+			touchMode = null;
+		}
+	}
+	canvas.addEventListener("touchstart", e => {
+		e.preventDefault();
+		if (e.touches.length === 1 && e.changedTouches.length === e.touches.length) {
+			moved = false;
+			tapX = e.touches[0].clientX; tapY = e.touches[0].clientY;
+		}
+		touchBegin(e.touches);
+	}, { passive: false });
+	canvas.addEventListener("touchmove", e => {
+		e.preventDefault();
+		const t = e.touches;
+		if (touchMode === "pinch" && t.length >= 2) {
+			const m = touchMid(t), d = touchDist(t) || 1;
+			const r = canvas.getBoundingClientRect();
+			anchorX = m.x - r.left; anchorY = m.y - r.top;
+			targetZoom = Math.min(40, Math.max(0.15, targetZoom * d / pinchDist));
+			pinchDist = d;
+			focusT = 1;
+			panX += m.x - lastTX; panY += m.y - lastTY;
+			lastTX = m.x; lastTY = m.y;
+		} else if (touchMode === "pan" && t.length === 1) {
+			if ((t[0].clientX - tapX) ** 2 + (t[0].clientY - tapY) ** 2 > 64) moved = true;
+			if (!moved) return;
+			focusT = 1;
+			panX += t[0].clientX - lastTX; panY += t[0].clientY - lastTY;
+			lastTX = t[0].clientX; lastTY = t[0].clientY;
+		}
+	}, { passive: false });
+	function touchFinish(e) {
+		e.preventDefault();
+		if (e.touches.length === 0) {
+			if (!moved && touchMode === "pan" && e.type === "touchend") selectAt(tapX, tapY);
+			touchMode = null;
+		} else {
+			touchBegin(e.touches);
+		}
+	}
+	canvas.addEventListener("touchend", touchFinish, { passive: false });
+	canvas.addEventListener("touchcancel", touchFinish, { passive: false });
 
 	canvas.addEventListener("wheel", e => {
 		e.preventDefault();
