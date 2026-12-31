@@ -1,56 +1,67 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-	<title>Titanium - ali</title>
-	<link href="https://ali-.github.io/resources/css/styles.css" rel="stylesheet" type="text/css"/>
-	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-	<meta charset="utf-8">
+	<title>Titanium</title>
+	<link href="https://alixr.ai/styles.css" rel="stylesheet" type="text/css"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<meta name="description" content="An engineer from California"/>
 </head>
 <body>
-	<container>
-		<navigation>
-			<a href="https://ali-.github.io/"><img alt="ali" class="logo" src="https://ali-.github.io/resources/img/logo.png"></a>
-			<links>
-				<a href="https://ali-.github.io/projects">projects</a>
-			</links>
-		</navigation>
-		<content>
-			<h2>Titanium</h2>
-<p>Titanium is a static website generator written in C++. It was developed to manage the website you're currently viewing.</p>
-<h3>How it works</h3>
-<codeblock>
-.<br/>
-├─ compiled/<br/>
-├─ layouts/<br/>
-├─ modules/<br/>
-├─ pre/<br/>
-│&nbsp;&nbsp;└─ index.html<br/>
-└─ config.txt
-</codeblock>
-<ul>
-<li><code>compiled/</code> compiled HTML pages are placed here</li>
-<li><code>layouts/</code> layout templates that wrap page content</li>
-<li><code>modules/</code> modules available for pages and layouts</li>
-<li><code>pre/</code> precompiled HTML pages to be processed</li>
-<li><code>config.txt</code> metadata used across the website</li>
+<container>
+	<navigation class="collapsed">
+		<h1><a href="https://alixr.ai/index.html"><img alt="ali" src="https://alixr.ai/images/ali.png"/></a></h1>
+		<links>
+			<h3 style="margin-top:0;">Software</h3>
+			<a href="https://alixr.ai/projects/sapphire.html">
+				<img src="https://alixr.ai/images/sapphire.png"/>
+				<text>
+					<b>Sapphire Engine</b>
+					<span>Cross-platform game engine</span>
+				</text>
+			</a>
+			<a href="https://alixr.ai/projects/titanium.html">
+				<img src="https://alixr.ai/images/titanium.png"/>
+				<text>
+					<b>Titanium</b>
+					<span>Static website generator</span>
+				</text>
+			</a>
+			<h3>Web</h3>
+			<a href="https://alixr.ai/orrery.html">
+				<img src="https://alixr.ai/images/orrery.png"/>
+				<text>
+					<b>Digital Orrery</b>
+					<span>Solar system map</span>
+				</text>
+			</a>
+		</links>
+		<footer>
+			<toggle target="navigation" onclick="document.querySelector(this.getAttribute('target')).classList.toggle('collapsed')"><img src="https://alixr.ai/images/menu.svg"/></toggle>
+		</footer>
+		<script>
+			if (window.matchMedia('(min-width: 1000px)').matches) document.currentScript.parentElement.classList.remove('collapsed');
+		</script>
+	</navigation>
+	<content>
+		
+<context>
+	<a href="#">GitHub</a>
+</context>
+<h2>Titanium</h2>
+<p>Titanium is a fast, static website generator written in C++17. It uses <code>.html</code> fragments and layouts organized with a directory structure that is preserved on output.</p>
+<blockcode><type>html</type>
+title Hello World
+slug hello-world
+layout default
+&lt;xdata&sol;&gt;
+&lt;h1&gt;Hello!&lt;&sol;h1&gt;</blockcode>
+<p>Each page can define a layout to use as well as variables to pass to the layout files. Global variables can also be defined in a settings file.</p>
+<p>The primary advantage over for me over existing solutions like Jekyll is the use of fragments rather than markdown for pages. Titanium strikes the best middleground for my purposes in being quick to author, easy to manage, and easily customizable.</p>
+<ul class="footer">
+	<li>Tech</li>
+	<li>C++</li>
 </ul>
-<p>All files in the <code>pre/</code> sub-directory are headed with parameters separated from the content by an <code>&lt;xdata/&gt;</code> tag. These parameters specify which layout file to use, the page title, and any additional metadata to be passed to the layout file before compilation. The directory structure within <code>pre/</code> is maintained after compilation.</p>
-<h3>Layouts</h3>
-<p>Layout files contain a <code>&#123;&#123;content&#125;&#125;</code> tag where page data will be inserted. Each page can specify a single layout. Once the software has processed a page, the output is saved into the <code>compiled/</code> directory where it is ready for production.</p>
-<h3>Modules</h3>
-<p>Modules are used to handle repeatable HTML across the website helping adhere to the <a href="https://en.wikipedia.org/wiki/Don%27t_repeat_yourself" target="_blank">DRY</a> principle. They are called by the module tag:</p>
-<codeblock>&#123;&#123;module="name" parameter="value"&#125;&#125;</codeblock>
-<p>The tag informs the software where in the page to insert the corresponding file from the <code>modules/</code> sub-directory. Any number of parameters can be passed alongside a module. The feature provides a clean way to manage complex design elements of pages.</p>
-<h3>For-each</h3>
-<p>To simplify building directory indexes like the <a href="https://ali-.github.io/projects">projects</a> page, I implemented a <code>&#123;&#123;foreach&#125;&#125;</code> tag that is structred like so:</p>
-<codeblock>
-&#123;&#123;foreach="projects" by="date" category="software" order="desc"&#125;&#125;<br/>
-&nbsp;&nbsp;&lt;a href="&#123;&#123;this.url&#125;&#125;"&gt;&#123;&#123;this.title&#125;&#125;&lt;/a&gt;<br/>
-&nbsp;&nbsp;&#123;&#123;this.description&#125;&#125;<br/>
-&#123;&#123;/foreach&#125;&#125;
-</codeblock>
-<p>The tag inserts its content for each file in the path specified by the first parameter, <code>foreach</code> with the exception of the index for that path. The optional <code>by</code> and <code>order</code> parameters determine how to order items within the directory. All other parameters, in this case <code>category</code> are logical equivalence checks. Here the tag is stating to only list files where the category equals "software". The <code>&#123;&#123;this.*&#125;&#125;</code> tags insert page specific parameters from each page's <code>&lt;xdata/&gt;</code>. The result is a list of files that is updated automatically as they are added.</p>
-		</content>
-		<footer><a href="https://ali-.github.io/projects/titanium.html">powered by titanium</a></footer>
-	</container>
+	</content>
+</container>
 </body>
 </html>

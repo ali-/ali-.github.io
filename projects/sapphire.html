@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Sapphire Engine</title>
+	<link href="https://alixr.ai/styles.css" rel="stylesheet" type="text/css"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<meta name="description" content="An engineer from California"/>
+</head>
+<body>
+<container>
+	<navigation class="collapsed">
+		<h1><a href="https://alixr.ai/index.html"><img alt="ali" src="https://alixr.ai/images/ali.png"/></a></h1>
+		<links>
+			<h3 style="margin-top:0;">Software</h3>
+			<a href="https://alixr.ai/projects/sapphire.html">
+				<img src="https://alixr.ai/images/sapphire.png"/>
+				<text>
+					<b>Sapphire Engine</b>
+					<span>Cross-platform game engine</span>
+				</text>
+			</a>
+			<a href="https://alixr.ai/projects/titanium.html">
+				<img src="https://alixr.ai/images/titanium.png"/>
+				<text>
+					<b>Titanium</b>
+					<span>Static website generator</span>
+				</text>
+			</a>
+			<h3>Web</h3>
+			<a href="https://alixr.ai/orrery.html">
+				<img src="https://alixr.ai/images/orrery.png"/>
+				<text>
+					<b>Digital Orrery</b>
+					<span>Solar system map</span>
+				</text>
+			</a>
+		</links>
+		<footer>
+			<toggle target="navigation" onclick="document.querySelector(this.getAttribute('target')).classList.toggle('collapsed')"><img src="https://alixr.ai/images/menu.svg"/></toggle>
+		</footer>
+		<script>
+			if (window.matchMedia('(min-width: 1000px)').matches) document.currentScript.parentElement.classList.remove('collapsed');
+		</script>
+	</navigation>
+	<content>
+		
+<context>
+	<a href="#" target="_blank">GitHub</a>
+</context>
+<h2>Sapphire Engine</h2>
+<p>Sapphire is an open-source, cross-platform game engine written in C++ that prioritizes peformance and ease of development.</p>
+<img src="https://alixr.ai/images/engine.jpg"/>
+<p>Every feature has been implemented to optimizes for compute, quality, and code complexity. This ensures high framerates even on modest hardware.</p>
+<blockcode><type>cpp</type>
+int main(int argc, char* argv[]) {
+    Scene scene;
+    auto&amp; objPlayer = scene.CreateObject&lt;PlayerController&gt;("Hero");
+    objPlayer.transform.position = {0.0f, 0.0f, 1.0f};
+    auto& level = scene.CreateObject&lt;&gt;("Level");
+    level.LoadS3D("./map.s3d");
+    return App("Game", scene);
+}
+</blockcode>
+<h4>Development</h4>
+<p>Because Sapphire has no editor, level design is offloaded to blender. A plugin allows for the export of complex scenes and 3D models in a fast, binary format named <code>.s3d</code>. The format supports individually addressable objects, lighting, instancing, colliders, reflection probes, and custom parameters set within blender and automatically loaded into Sapphire. Support for animations is also available with the <code>.s3a</code> file format.</p>
+<h4>Philosophy</h4>
+<p>An engine should provide features common to most games and avoid superfluous ones. At the same time, it should be highly extensible and trivial for the developer to build on top of it. API's are simple and designed to be amenable to agentic coding.</p>
+<p>Sapphire's design was driven by my own games, with deliberate bifurcation of features owned by the engine versus the game. Every feature of the engine was crafted with a focus on performance and quality ensuring neither were sacrificed.</p>
+<h4>State</h4>
+<p>Sapphire is in active development. Consider it pre-alpha with nearly everything subject to change. Documentation is included in the <a href="#" target="_blank">repo</a>.</p>
+<ul class="footer">
+	<li>Tech</li>
+	<li>C++</li>
+	<li>SDL3</li>
+	<li>Blender</li>
+</ul>
+	</content>
+</container>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Digital Orrery</title>
+	<link href="https://alixr.ai/styles.css" rel="stylesheet" type="text/css"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<meta name="description" content="An engineer from California"/>
+</head>
+<body>
+<container>
+	<navigation class="collapsed">
+		<h1><a href="https://alixr.ai/index.html"><img alt="ali" src="https://alixr.ai/images/ali.png"/></a></h1>
+		<links>
+			<h3 style="margin-top:0;">Software</h3>
+			<a href="https://alixr.ai/projects/sapphire.html">
+				<img src="https://alixr.ai/images/sapphire.png"/>
+				<text>
+					<b>Sapphire Engine</b>
+					<span>Cross-platform game engine</span>
+				</text>
+			</a>
+			<a href="https://alixr.ai/projects/titanium.html">
+				<img src="https://alixr.ai/images/titanium.png"/>
+				<text>
+					<b>Titanium</b>
+					<span>Static website generator</span>
+				</text>
+			</a>
+			<h3>Web</h3>
+			<a href="https://alixr.ai/orrery.html">
+				<img src="https://alixr.ai/images/orrery.png"/>
+				<text>
+					<b>Digital Orrery</b>
+					<span>Solar system map</span>
+				</text>
+			</a>
+		</links>
+		<footer>
+			<toggle target="navigation" onclick="document.querySelector(this.getAttribute('target')).classList.toggle('collapsed')"><img src="https://alixr.ai/images/menu.svg"/></toggle>
+		</footer>
+		<script>
+			if (window.matchMedia('(min-width: 1000px)').matches) document.currentScript.parentElement.classList.remove('collapsed');
+		</script>
+	</navigation>
+	<content>
+		
+<context>
+	<item><data id="time"></data></item>
+</context>
+<data id="body"></data>
+<style>
+	content {
+		padding-right: 25px;
+		pointer-events: none;
+		position: relative;
+		z-index: 10;
+	}
+	canvas {
+		display: block;
+		height: 100%;
+		inset: 0;
+		pointer-events: auto;
+		position: fixed;
+		width: 100%;
+		z-index: -10;
+	}
+	data#body {
+		display: block;
+	}
+	data#body item {
+		background: var(--navigation);
+		border: 1px solid var(--navigation-border);
+		border-radius: 5px;
+		color: var(--text);
+		display: inline-block;
+		font-size: 15px;
+		margin: 0 10px 10px 0;
+		padding: 10px 15px;
+		text-decoration: none;
+		transition: background-color 200ms ease-in-out;
+	}
+	data#body item b {
+		color: var(--text-detail);
+		display: block;
+		font-size: 12px;
+		margin: 0 0 5px;
+		text-transform: uppercase;
+	}
+</style>
+<canvas id="scene"></canvas>
+<script>
+	const AU_KM = 149597870.7, SUN_R_KM = 696340, SUN_R_PX = 50, MS_DAY = 86400000;
+	const J2000 = Date.UTC(2000, 0, 1, 12, 0, 0), MAX_AU = 67.864, TAU = Math.PI * 2;
+	const GALACTIC_CENTER_AU = 8000 * 206264.80624709636;
+	const au = km => km / AU_KM, rad = d => d * Math.PI / 180;
+
+	const bodies = [
+		{ id: "sun", radiusKm: SUN_R_KM, color: "#ffd166", primary: null, au: 0, period: 250000000.0, j0: 0, angle: 0, order: 0 },
+		{ id: "mercury", radiusKm: 2440.5, color: "#a8a29e", primary: "sun", au: 0.38709893, period: 87.9691, j0: rad(252.25084), angle: 0, order: 1 },
+		{ id: "venus", radiusKm: 6051.8, color: "#e6b87d", primary: "sun", au: 0.72333199, period: 224.7008, j0: rad(181.97973), angle: 0, order: 2 },
+		{ id: "earth", radiusKm: 6378.1, color: "#4ea8de", primary: "sun", au: 1.00000011, period: 365.25636, j0: rad(100.46435), angle: 0, order: 3 },
+		{ id: "moon", radiusKm: 1737.4, color: "#ced4da", primary: "earth", au: au(384399), period: 27.32166, j0: rad(218.316), angle: 0, order: 1 },
+		{ id: "mars", radiusKm: 3396.2, color: "#e06d53", primary: "sun", au: 1.52366231, period: 686.98, j0: rad(355.45332), angle: 0, order: 4 },
+		{ id: "phobos", radiusKm: 11.267, color: "#9c8f86", primary: "mars", au: au(9376), period: 0.31891, j0: 0, angle: 0, order: 1 },
+		{ id: "deimos", radiusKm: 6.2, color: "#b8aea6", primary: "mars", au: au(23463.2), period: 1.26244, j0: rad(120), angle: 0, order: 2 },
+		{ id: "ceres", radiusKm: 469.7, color: "#9a968f", primary: "sun", au: 2.7675, period: 1681.63, j0: rad(77.37), angle: 0, order: 5 },
+		{ id: "jupiter", radiusKm: 71492, color: "#d9a066", primary: "sun", au: 5.202887, period: 4332.589, j0: rad(34.40438), angle: 0, order: 6 },
+		{ id: "io", radiusKm: 1821.6, color: "#f4d35e", primary: "jupiter", au: au(421800), period: 1.76914, j0: rad(200.39), angle: 0, order: 1 },
+		{ id: "europa", radiusKm: 1560.8, color: "#d8cbb8", primary: "jupiter", au: au(671100), period: 3.55118, j0: rad(36.22), angle: 0, order: 2 },
+		{ id: "ganymede", radiusKm: 2634.1, color: "#9e9589", primary: "jupiter", au: au(1070400), period: 7.15455, j0: rad(119.44), angle: 0, order: 3 },
+		{ id: "callisto", radiusKm: 2410.3, color: "#766f68", primary: "jupiter", au: au(1882700), period: 16.68902, j0: rad(169.31), angle: 0, order: 4 },
+		{ id: "saturn", radiusKm: 60268, color: "#e6cf8b", primary: "sun", au: 9.53667594, period: 10759.22, j0: rad(49.94432), angle: 0, order: 7 },
+		{ id: "mimas", radiusKm: 198.2, color: "#c9c5be", primary: "saturn", au: au(185539), period: 0.94242, j0: rad(288.0), angle: 0, order: 1 },
+		{ id: "enceladus", radiusKm: 252.1, color: "#e8f1f5", primary: "saturn", au: au(237948), period: 1.37022, j0: rad(144.0), angle: 0, order: 2 },
+		{ id: "tethys", radiusKm: 531.1, color: "#d5d2cc", primary: "saturn", au: au(294619), period: 1.8878, j0: rad(72.0), angle: 0, order: 3 },
+		{ id: "dione", radiusKm: 561.4, color: "#bdb9b2", primary: "saturn", au: au(377396), period: 2.73692, j0: rad(216.0), angle: 0, order: 4 },
+		{ id: "rhea", radiusKm: 763.5, color: "#c7c3bc", primary: "saturn", au: au(527108), period: 4.5175, j0: rad(36.0), angle: 0, order: 5 },
+		{ id: "titan", radiusKm: 2574.7, color: "#e0a95d", primary: "saturn", au: au(1221870), period: 15.94542, j0: rad(108.0), angle: 0, order: 6 },
+		{ id: "iapetus", radiusKm: 734.5, color: "#8f857b", primary: "saturn", au: au(3560820), period: 79.33018, j0: rad(324.0), angle: 0, order: 7 },
+		{ id: "uranus", radiusKm: 25559, color: "#7ad7f0", primary: "sun", au: 19.18916464, period: 30688.5, j0: rad(313.23218), angle: 0, order: 8 },
+		{ id: "miranda", radiusKm: 235.8, color: "#b5b2ad", primary: "uranus", au: au(129390), period: 1.41348, j0: rad(60.0), angle: 0, order: 1 },
+		{ id: "ariel", radiusKm: 578.9, color: "#cfd2d4", primary: "uranus", au: au(190900), period: 2.52038, j0: rad(145.0), angle: 0, order: 2 },
+		{ id: "umbriel", radiusKm: 584.7, color: "#7c7a78", primary: "uranus", au: au(266000), period: 4.14418, j0: rad(230.0), angle: 0, order: 3 },
+		{ id: "titania", radiusKm: 788.9, color: "#b8b0a6", primary: "uranus", au: au(435910), period: 8.70587, j0: rad(315.0), angle: 0, order: 4 },
+		{ id: "oberon", radiusKm: 761.4, color: "#9e9389", primary: "uranus", au: au(583520), period: 13.46324, j0: rad(40.0), angle: 0, order: 5 },
+		{ id: "neptune", radiusKm: 24764, color: "#4b7bec", primary: "sun", au: 30.06992276, period: 60195, j0: rad(304.88003), angle: 0, order: 9 },
+		{ id: "proteus", radiusKm: 210, color: "#857f78", primary: "neptune", au: au(117647), period: 1.12231, j0: rad(245), angle: 0, order: 1 },
+		{ id: "triton", radiusKm: 1352.6, color: "#d4c7be", primary: "neptune", au: au(354758), period: -5.876854, j0: rad(250.0), angle: 0, order: 2 },
+		{ id: "nereid", radiusKm: 170, color: "#b5afa6", primary: "neptune", au: au(5513782), period: 360.1336, j0: rad(185), angle: 0, order: 3 },
+		{ id: "pluto", radiusKm: 1188.3, color: "#d8c3a5", primary: "sun", au: 39.482, period: 90560, j0: rad(238.92881), angle: 0, order: 10 },
+		{ id: "charon", radiusKm: 606, color: "#a6a29e", primary: "pluto", au: au(17536), period: 6.38723, j0: rad(15.0), angle: 0, order: 1 },
+		{ id: "eris", radiusKm: 1163, color: "#e3e6e8", primary: "sun", au: MAX_AU, period: 203830, j0: rad(204.16), angle: 0, order: 11 },
+		{ id: "dysnomia", radiusKm: 307.5, color: "#8c8884", primary: "eris", au: au(37273), period: 15.7859, j0: rad(180.83), angle: 0, order: 1 }
+	];
+
+	const byId = Object.fromEntries(bodies.map(b => [b.id, b]));
+	const canvas = document.getElementById("scene"), ctx = canvas.getContext("2d");
+	const bodyEl = document.getElementById("body");
+	const cap = s => `${s[0].toUpperCase()}${s.slice(1)}`;
+	let w = 0, h = 0, zoom = 1, targetZoom = 1, anchorX = 0, anchorY = 0;
+	let panX = 0, panY = 0, dragging = false, moved = false, downX = 0, downY = 0, dragX = 0, dragY = 0;
+	let focusT = 1, startPanX = 0, startPanY = 0, targetPanX = 0, targetPanY = 0, lastT = performance.now();
+	let selectedBody = bodies[0], hoveredBody = null;
+
+	function heliocentricAuPos(b) {
+		if (!b.primary) return { x: 0, y: 0 };
+		const p = heliocentricAuPos(byId[b.primary]);
+		return { x: p.x + Math.cos(b.angle) * b.au, y: p.y + Math.sin(b.angle) * b.au };
+	}
+
+	function distanceAu(a, b) {
+		const pa = heliocentricAuPos(a), pb = heliocentricAuPos(b);
+		return Math.hypot(pa.x - pb.x, pa.y - pb.y);
+	}
+
+	function measureTarget(b, target = hoveredBody) {
+		if (!b || !target || target.id === b.id) return null;
+		return target;
+	}
+
+	function setBodyData(b, target = hoveredBody) {
+		if (!bodyEl || !b) return;
+		const deg = (((b.angle * 180 / Math.PI) % 360) + 360) % 360;
+		const rows = [
+			["Name", cap(b.id)],
+			["Primary", b.primary ? cap(b.primary) : "Sagittarius A*"],
+			["Radius", `${b.radiusKm.toLocaleString("en-US", { maximumFractionDigits: 2 })} km`],
+			["Orbital Period", b.primary ? `${b.period.toLocaleString("en-US", { maximumFractionDigits: 4 })} Earth days` : `~${b.period.toLocaleString("en-US", { maximumFractionDigits: 0 })} Earth years`],
+			["Angle", `${deg.toFixed(2)}\u00b0`]
+		];
+		const activeTarget = measureTarget(b, target);
+		if (activeTarget) {
+			rows.push([`${b.id} to ${cap(activeTarget.id)}`, `~${distanceAu(b, activeTarget).toPrecision(5)} AU`]);
+		}
+		else if (b.id == "sun") {
+			rows.push(["Distance to Sagittarius A*", `~${GALACTIC_CENTER_AU.toLocaleString("en-US", { maximumFractionDigits: 0 })} AU`]);
+		}
+		bodyEl.value = b.id;
+		bodyEl.replaceChildren(...rows.map(([label, val]) => {
+			const row = document.createElement("item");
+			const bold = document.createElement("b");
+			bold.textContent = label;
+			row.append(bold, val);
+			return row;
+		}));
+	}
+
+	function baseRadius(b) {
+		if (!b.primary) return SUN_R_PX;
+		const p = byId[b.primary], pR = baseRadius(p);
+		const ratio = Math.min(0.45, Math.max(0.08, (b.radiusKm / p.radiusKm) ** 0.38));
+		return Math.max(2, pR * ratio);
+	}
+
+	const baseSatelliteOrbit = new Map();
+
+	function computeSystemLayout(primaryId) {
+		const p = byId[primaryId], pR = baseRadius(p);
+		const sats = bodies.filter(b => b.primary === primaryId).sort((a, b) => a.order - b.order);
+		let edge = pR + 12, maxReach = pR;
+
+		for (let i = 0; i < sats.length; i++) {
+			const s = sats[i];
+			const childReach = computeSystemLayout(s.id);
+			const sR = baseRadius(s);
+			const step = i ? Math.max(0, s.au - sats[i - 1].au) : s.au;
+			const spacing = primaryId === "sun" ? (step / MAX_AU) ** 0.45 * 260 : 8;
+			const oR = edge + childReach + spacing;
+			baseSatelliteOrbit.set(s.id, oR);
+			edge = oR + Math.max(sR, childReach) + 12;
+			maxReach = Math.max(maxReach, oR + Math.max(sR, childReach));
+		}
+
+		return maxReach;
+	}
+
+	computeSystemLayout("sun");
+
+	const orbitPx = b => b.primary ? baseSatelliteOrbit.get(b.id) * zoom : 0;
+	const posPx = b => {
+		if (!b.primary) return { x: w * 0.5 + panX, y: h * 0.5 + panY };
+		const p = posPx(byId[b.primary]), d = orbitPx(b);
+		return { x: p.x + Math.cos(b.angle) * d, y: p.y + Math.sin(b.angle) * d };
+	};
+
+	function syncSize() {
+		const r = canvas.getBoundingClientRect(), pr = canvas.parentElement?.getBoundingClientRect() || r;
+		const dpr = devicePixelRatio || 1;
+		w = Math.max(1, r.width || pr.width);
+		h = Math.max(1, r.height || pr.height);
+		const bw = Math.round(w * dpr), bh = Math.round(h * dpr);
+		if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+	}
+
+	new ResizeObserver(syncSize).observe(canvas.parentElement || canvas);
+	syncSize();
+
+	function pickBody(mx, my) {
+		for (let i = bodies.length - 1; i >= 0; i--) {
+			const b = bodies[i], p = posPx(b);
+			const hitR = Math.max(12, baseRadius(b) * zoom);
+			if ((mx - p.x) ** 2 + (my - p.y) ** 2 <= hitR ** 2) return b;
+		}
+		return null;
+	}
+
+	canvas.addEventListener("mousedown", e => {
+		if (e.button !== 0) return;
+		dragging = true; moved = false;
+		downX = e.clientX; downY = e.clientY;
+		dragX = e.clientX - panX; dragY = e.clientY - panY;
+	});
+
+	addEventListener("mousemove", e => {
+		const r = canvas.getBoundingClientRect();
+		const nextHover = pickBody(e.clientX - r.left, e.clientY - r.top);
+		if (nextHover !== hoveredBody) {
+			hoveredBody = nextHover;
+		}
+		if (!dragging) return;
+		if ((e.clientX - downX) ** 2 + (e.clientY - downY) ** 2 > 16) moved = true;
+		if (moved) focusT = 1;
+		panX = e.clientX - dragX; panY = e.clientY - dragY;
+	});
+
+	addEventListener("mouseup", e => {
+		if (!dragging) return;
+		dragging = false;
+		if (!moved && e.button === 0) {
+			const r = canvas.getBoundingClientRect();
+			const hit = pickBody(e.clientX - r.left, e.clientY - r.top);
+			if (hit) {
+				selectedBody = hit;
+				const p = posPx(hit);
+				startPanX = panX;
+				startPanY = panY;
+				targetPanX = panX + (w * 0.5 - p.x);
+				targetPanY = panY + (h * 0.5 - p.y);
+				focusT = 0;
+			}
+		}
+	});
+
+	canvas.addEventListener("wheel", e => {
+		e.preventDefault();
+		const r = canvas.getBoundingClientRect();
+		anchorX = e.clientX - r.left; anchorY = e.clientY - r.top;
+		const delta = Math.max(-120, Math.min(120, e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? h : 1)));
+		targetZoom = Math.min(40, Math.max(0.15, targetZoom * Math.exp(-delta * 0.0005)));
+	}, { passive: false });
+
+	function step(now) {
+		const dt = Math.min(0.05, Math.max(0.001, (now - lastT) * 0.001));
+		lastT = now;
+
+		const days = (Date.now() - J2000) / MS_DAY;
+		const nowDate = new Date(Date.now()); document.getElementById("time").value = nowDate.toISOString(); document.getElementById("time").textContent = `${nowDate.toLocaleString("en-US", { month: "long" })} ${String(nowDate.getDate())}, ${nowDate.getFullYear()} at ${String(nowDate.getHours()).padStart(2, "0")}:${String(nowDate.getMinutes()).padStart(2, "0")}:${String(nowDate.getSeconds()).padStart(2, "0")}`;
+		for (const b of bodies) b.angle = b.j0 + (days / b.period) * TAU;
+
+		if (focusT < 1) {
+			focusT = Math.min(1, focusT + dt * 1.1);
+			const ease = focusT < 0.5 ? 2 * focusT * focusT : 1 - (-2 * focusT + 2) ** 2 * 0.5;
+			panX = startPanX + (targetPanX - startPanX) * ease;
+			panY = startPanY + (targetPanY - startPanY) * ease;
+		}
+
+		const prevZoom = zoom;
+		if (zoom !== targetZoom) {
+			zoom = Math.abs(targetZoom - zoom) > 0.0001 ? prevZoom + (targetZoom - prevZoom) * (1 - Math.exp(-16 * dt)) : targetZoom;
+		}
+		if (zoom !== prevZoom) {
+			const ratio = zoom / prevZoom, cx = w * 0.5 + panX, cy = h * 0.5 + panY;
+			panX = (anchorX - cx) * (1 - ratio) + panX;
+			panY = (anchorY - cy) * (1 - ratio) + panY;
+		}
+
+		syncSize();
+		ctx.clearRect(0, 0, w, h);
+		ctx.lineWidth = 1;
+		for (const b of bodies) {
+			if (!b.primary) continue;
+			const p = posPx(byId[b.primary]);
+			ctx.beginPath();
+			ctx.arc(p.x, p.y, orbitPx(b), 0, TAU);
+			ctx.strokeStyle = b === selectedBody ? b.color + "70" : b.primary === "sun" ? "rgba(255,255,255,0.25)" : "rgba(255,255,255,0.16)";
+			ctx.stroke();
+		}
+
+		const activeTarget = measureTarget(selectedBody, hoveredBody);
+		if (selectedBody && activeTarget && activeTarget.id !== selectedBody.id) {
+			const p1 = posPx(selectedBody), p2 = posPx(activeTarget);
+			ctx.save();
+			ctx.beginPath();
+			ctx.setLineDash([1, 5]);
+			ctx.moveTo(p1.x, p1.y);
+			ctx.lineTo(p2.x, p2.y);
+			ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
+			ctx.lineWidth = 1.25;
+			ctx.stroke();
+			ctx.restore();
+		}
+		setBodyData(selectedBody, hoveredBody);
+
+		for (const b of bodies) {
+			const p = posPx(b);
+			ctx.beginPath();
+			ctx.arc(p.x, p.y, baseRadius(b) * zoom, 0, TAU);
+			ctx.fillStyle = b.color;
+			ctx.fill();
+		}
+
+		requestAnimationFrame(step);
+	}
+
+	requestAnimationFrame(step);
+</script>
+	</content>
+</container>
+</body>
+</html>

@@ -1,0 +1,324 @@
+@font-face {
+	font-family: Iosevka;
+	font-style: normal;
+	font-weight: 400;
+	src: url("./images/iosevka.ttf") format("truetype");
+}
+
+:root {
+	--accent: #35C8E8;
+	--accent-dark: #2184B5;
+	--background: #101316;
+	--background-dark: #0B0D10;
+	--navigation: #191D21;
+	--navigation-border: #283139;
+	--navigation-border-dark: #182129;
+	--navigation-hover: #252B31;
+	--navigation-icon: 40px;
+	--text: #D3D8DC;
+	--text-dark: #3F4D58;
+	--text-detail: #8E9CA7;
+	--toggle-size: 30px;
+}
+
+* {
+	box-sizing: border-box;
+	scrollbar-width: none;
+}
+
+html, body {
+	height: 100%;
+	overflow-x: hidden;
+	overscroll-behavior-y: none;
+}
+
+body {
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E"), linear-gradient(to bottom, var(--background-dark), var(--background) 20%);
+	background-color: var(--background);
+	color: var(--text);
+	font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+	font-size: 17px;
+	margin: 0;
+}
+
+a {
+	color: var(--accent-dark);
+}
+
+container {
+	display: block;
+	height: 100%;
+	width: 100%;
+}
+
+h1 {
+	font-size: 24px;
+	margin: 0 0 20px;
+	text-align: center;
+}
+
+h1 img {
+	height: 50px;
+}
+
+h2 {
+	color: var(--text);
+	font-size: 22px;
+	margin: 5px 0 20px;
+}
+
+h2::after {
+	background: linear-gradient(to right, var(--accent-dark), var(--accent));
+	content: "";
+	display: block;
+	height: 2px;
+	margin-top: 10px;
+}
+
+h3 {
+	color: var(--text-detail);
+	font-size: 13px;
+	margin: 20px 0 10px;
+	text-transform: uppercase;
+}
+
+h4 {
+	font-size: 17px;
+	font-weight: 600;
+	margin: 40px 0 15px;
+}
+
+navigation {
+	background: var(--navigation);
+	border: 1px solid var(--navigation-border);
+	border-radius: 5px;
+	bottom: 0;
+	height: calc(100% - 50px);
+	overflow-y: scroll;
+	margin: 25px;
+	padding: 25px;
+	position: absolute;
+	transition: 300ms ease-in-out;
+	width: 300px;
+	z-index: 100;
+}
+
+navigation footer {
+	background: linear-gradient(color-mix(in srgb, var(--navigation) 0%, transparent), var(--navigation));
+	bottom: -25px;
+	display: block;
+	height: 50px;
+	left: 0;
+	position: sticky;
+	width: 100%;
+	z-index: 10;
+}
+
+navigation.collapsed {
+	transition: 500ms ease-in-out;
+	height: var(--toggle-size);
+	width: var(--toggle-size);
+}
+
+navigation h1, navigation links {
+	opacity: 1;
+	transition: 550ms ease-in-out;
+}
+
+navigation.collapsed h1, navigation.collapsed links {
+	opacity: 0;
+	pointer-events: none;
+	transition: 250ms ease-in-out;
+}
+
+navigation links {
+	display: block;
+	padding-bottom: 30px;
+}
+
+navigation links a {
+	align-items: start;
+	border-radius: 5px;
+	color: inherit;
+	display: grid;
+	gap: 10px;
+	grid-template-columns: var(--navigation-icon) minmax(0, 1fr);
+	line-height: calc(var(--navigation-icon) / 2);
+	margin: 0 -5px;
+	padding: 10px;
+	text-decoration: none;
+	transition: background-color 200ms ease-in-out;
+}
+
+navigation links a:hover {
+	background-color: var(--navigation-hover);
+}
+
+navigation links a img {
+	border-radius: 5px;
+	display: block;
+	height: var(--navigation-icon);
+	object-fit: cover;
+	width: var(--navigation-icon);
+}
+
+navigation links a text {
+	display: block;
+}
+
+navigation links a b {
+	color: var(--text);
+	display: block;
+	font-size: 14px;
+}
+
+navigation links a span {
+	color: var(--text-detail);
+	display: block;
+	font-size: 13px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+navigation toggle[target="navigation"] {
+	bottom: 26px;
+	color: var(--text-detail);
+	left: 26px;
+	padding: 15px;
+	position: fixed;
+	height: 50px;
+	width: 50px;
+	text-decoration: none;
+}
+
+navigation toggle[target="navigation"]:hover {
+	background: #FFFFFF06;
+	border-top-right-radius: 4px;
+}
+
+content {
+	display: block;
+	height: 100%;
+	margin: 0 0 0 350px;
+	padding-right: calc(100% - 1000px);
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding-bottom: 100px;
+	transition: 350ms ease-in-out;
+}
+
+navigation.collapsed + content {
+	margin: 0 0 0 25px;
+	transition: 500ms ease-in-out;
+}
+
+content blockcode {
+	background: var(--navigation);
+	border: 1px solid var(--background);
+	border-radius: 5px;
+	color: var(--text);
+	display: block;
+	font-family: "Iosevka";
+	font-feature-settings: "calt" 0;
+	font-size: 15px;
+	line-height: 1.6;
+	margin: 0 0 20px;
+	overflow-x: auto;
+	padding: 0 20px 20px;
+	position: relative;
+	white-space: pre;
+}
+
+content blockcode type {
+	background: var(--accent-dark);
+	border: 1px solid var(--background);
+	border-width: 0 0 1px 1px;
+	border-bottom-left-radius: 3px;
+	color: var(--background-dark);
+	display: block;
+	font-size: 13px;
+	height: 28px;
+	padding: 3px 7px;
+	position: absolute;
+	right: 0;
+	text-shadow: 0 0 1px var(--accent);
+	top: 0;
+}
+
+content context {
+	display: block;
+	font-size: 14px;
+	margin: 25px 0 0;
+}
+
+content context a, content context item {
+	background: var(--navigation);
+	border: 1px solid var(--navigation-border);
+	border-radius: 5px;
+	color: var(--text);
+	display: inline-block;
+	margin: 0 10px 10px 0;
+	padding: 10px 15px;
+	text-decoration: none;
+	transition: background-color 200ms ease-in-out;
+}
+
+content context a:hover, content context item:hover {
+	background: var(--navigation-hover);
+}
+
+content img {
+	display: block;
+	margin: 0 auto 20px;
+	max-width: 100%;
+}
+
+content p {
+	color: var(--text-detail);
+	line-height: 1.8;
+	margin: 0 0 20px;
+}
+
+content p code {
+	color: var(--text);
+	font-family: "Iosevka";
+	font-feature-settings: "calt" 0;
+}
+
+content ul.footer {
+	border-top: 2px solid var(--background);
+	color: var(--navigation-hover);
+	display: flex;
+	list-style: none;
+	margin: 0;
+	padding: 10px 0;
+}
+
+content ul.footer li {
+	background: var(--background);
+	border-radius: 3px;
+	color: var(--text-dark);
+	display: inline-block;
+	font-family: "Iosevka";
+	font-size: 14px;
+	font-weight: bold;
+	margin: 0 7px 0 0;
+	padding: 5px 7px;
+	text-transform: uppercase;
+}
+
+content ul.footer li:first-child {
+	background: none;
+}
+
+@media (max-width: 1000px) {
+	content {
+		max-width: calc(100% - 50px);
+		width: calc(100% - 50px);
+	}
+	content img {
+		max-height: auto;
+		max-width: 100%;
+	}
+}
